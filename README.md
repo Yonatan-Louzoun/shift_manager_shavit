@@ -1,2 +1,2 @@
-# shift_manager_spaces
-ניהול משמרות ואילוצים לצוות של שי
+# shift_manager_shavit
+ניהול משמרות ואילוצים לצוות שביט
