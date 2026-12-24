@@ -190,8 +190,8 @@
                 </button>
             </div>
             <div class="overflow-x-auto">
-            <div class="grid grid-cols-7 gap-px bg-slate-200 border border-slate-200 rounded-xl overflow-hidden shadow-sm" id="calendarGrid"></div>
-             </div>   
+                <div class="grid grid-cols-7 gap-px bg-slate-200 border border-slate-200 rounded-xl overflow-hidden shadow-sm min-w-[700px]" id="calendarGrid"></div>
+            </div>
         </div>
     </section>
 
@@ -250,7 +250,7 @@
 
 <script>
     // --- Data & Constants ---
-    const employees = ['מוריה', 'יונתן', 'אורית', 'ליהיא', 'נויה', 'שקד', 'יסמין'];
+    const employees = ['מוריה', 'יונתן', 'אורית', 'ליהיא', 'נויה', 'שקד', 'יסמין', 'הילה'];
 
     // סוגי אילוצים לפי יום
     const weekdayConstraintShifts = [
@@ -664,28 +664,59 @@
         showToast('השיבוצים של השבוע נוקו');
     }
 
-    // --- Auto Assign Logic (Week & Month) ---
+    // --- Auto Assign Logic (Week & Month with Priorities) ---
     function autoAssignRange(datesList) {
         if (!db.schedule) db.schedule = {};
         if (!db.constraints) db.constraints = {};
 
-        const shiftCount = {};
+        const shiftCount = {}; // ספירה כוללת לטווח (שבוע או חודש) לצורך איזון כללי
+        const weeklyCounts = {}; // ספירה לפי שבוע (מפתח: YYYY-MM-DD של יום ראשון באותו שבוע)
         employees.forEach(emp => shiftCount[emp] = 0);
 
-        // ספירת משמרות קיימות בטווח לצורך איזון עומסים
+        function getWeekKey(date) {
+            return formatDateKey(getStartOfWeek(date));
+        }
+
+        function getWeeklyCount(weekKey, emp) {
+            return (weeklyCounts[weekKey] && weeklyCounts[weekKey][emp]) || 0;
+        }
+
+        function addWeeklyCount(weekKey, emp) {
+            if (!weeklyCounts[weekKey]) weeklyCounts[weekKey] = {};
+            weeklyCounts[weekKey][emp] = (weeklyCounts[weekKey][emp] || 0) + 1;
+        }
+
+        // ספירת משמרות שכבר שובצו מראש בטווח התאריכים
         datesList.forEach(d => {
             const dateKey = formatDateKey(d);
             const dayOfWeek = d.getDay();
+            const weekKey = getWeekKey(d);
+
             if (dayOfWeek === 5) {
                 const emp = db.schedule[`${dateKey}_weekend`];
-                if (emp && shiftCount[emp] !== undefined) shiftCount[emp]++;
+                if (emp && shiftCount[emp] !== undefined) {
+                    shiftCount[emp]++;
+                    addWeeklyCount(weekKey, emp);
+                }
             } else if (dayOfWeek < 5) {
                 ['morning1', 'morning2', 'evening'].forEach(id => {
                     const emp = db.schedule[`${dateKey}_${id}`];
-                    if (emp && shiftCount[emp] !== undefined) shiftCount[emp]++;
+                    if (emp && shiftCount[emp] !== undefined) {
+                        shiftCount[emp]++;
+                        addWeeklyCount(weekKey, emp);
+                    }
                 });
             }
         });
+
+        // בדיקת חוקי עדיפות אישיים (אורית והילה)
+        function isBlockedByRule(emp, dayOfWeek, slotId) {
+            if (emp === 'אורית' || emp === 'הילה') {
+                if (dayOfWeek === 0 && (slotId === 'morning1' || slotId === 'morning2')) return true; // ראשון בוקר
+                if (dayOfWeek === 4 && slotId === 'evening') return true; // חמישי ערב
+            }
+            return false;
+        }
 
         let assignedCount = 0;
         let unassignedCount = 0;
@@ -693,9 +724,9 @@
         datesList.forEach(currentDate => {
             const dateKey = formatDateKey(currentDate);
             const dayOfWeek = currentDate.getDay();
+            const weekKey = getWeekKey(currentDate);
 
             if (dayOfWeek >= 0 && dayOfWeek <= 4) {
-                // ימי א'-ה': בוקר 1, בוקר 2, ערב
                 const assignedToday = new Set();
                 ['morning1', 'morning2', 'evening'].forEach(id => {
                     const existing = db.schedule[`${dateKey}_${id}`];
@@ -714,17 +745,33 @@
 
                     const available = employees.filter(emp => {
                         const empCons = db.constraints[emp] || [];
-                        return !empCons.includes(`${dateKey}_${slot.constraintId}`) && !assignedToday.has(emp);
+                        const hasConstraint = empCons.includes(`${dateKey}_${slot.constraintId}`);
+                        const underMaxWeekly = getWeeklyCount(weekKey, emp) < 3; // מקסימום 3 משמרות בשבוע
+                        return !hasConstraint &&
+                               !assignedToday.has(emp) &&
+                               !isBlockedByRule(emp, dayOfWeek, slot.id) &&
+                               underMaxWeekly;
                     });
 
                     if (available.length > 0) {
+                        // עדיפות 1: מתחת ל-2 משמרות השבוע (בשאיפה)
+                        // עדיפות 2: הכי פחות משמרות השבוע
+                        // עדיפות 3: הכי פחות משמרות בטווח כולו (לאיזון חודשי)
                         available.sort((a, b) => {
-                            const diff = shiftCount[a] - shiftCount[b];
-                            return diff !== 0 ? diff : Math.random() - 0.5;
+                            const aW = getWeeklyCount(weekKey, a);
+                            const bW = getWeeklyCount(weekKey, b);
+                            const aPref = aW < 2 ? 0 : 1;
+                            const bPref = bW < 2 ? 0 : 1;
+                            if (aPref !== bPref) return aPref - bPref;
+                            if (aW !== bW) return aW - bW;
+                            const totalDiff = shiftCount[a] - shiftCount[b];
+                            return totalDiff !== 0 ? totalDiff : Math.random() - 0.5;
                         });
+
                         const chosen = available[0];
                         db.schedule[fullKey] = chosen;
                         shiftCount[chosen]++;
+                        addWeeklyCount(weekKey, chosen);
                         assignedToday.add(chosen);
                         assignedCount++;
                     } else {
@@ -732,14 +779,12 @@
                     }
                 });
             } else if (dayOfWeek === 5) {
-                // שישי: שיבוץ אחד לשישי ושבת יחד
                 const satDate = new Date(currentDate);
                 satDate.setDate(satDate.getDate() + 1);
                 const friKey = `${dateKey}_weekend`;
                 const satKey = `${formatDateKey(satDate)}_weekend`;
 
                 if (db.schedule[friKey] || db.schedule[satKey]) {
-                    // אם רק אחד מהם מאויש, נסנכרן
                     const existing = db.schedule[friKey] || db.schedule[satKey];
                     db.schedule[friKey] = existing;
                     db.schedule[satKey] = existing;
@@ -748,18 +793,27 @@
 
                 const available = employees.filter(emp => {
                     const empCons = db.constraints[emp] || [];
-                    return !empCons.includes(friKey) && !empCons.includes(satKey);
+                    const underMaxWeekly = getWeeklyCount(weekKey, emp) < 3;
+                    return !empCons.includes(friKey) && !empCons.includes(satKey) && underMaxWeekly;
                 });
 
                 if (available.length > 0) {
                     available.sort((a, b) => {
-                        const diff = shiftCount[a] - shiftCount[b];
-                        return diff !== 0 ? diff : Math.random() - 0.5;
+                        const aW = getWeeklyCount(weekKey, a);
+                        const bW = getWeeklyCount(weekKey, b);
+                        const aPref = aW < 2 ? 0 : 1;
+                        const bPref = bW < 2 ? 0 : 1;
+                        if (aPref !== bPref) return aPref - bPref;
+                        if (aW !== bW) return aW - bW;
+                        const totalDiff = shiftCount[a] - shiftCount[b];
+                        return totalDiff !== 0 ? totalDiff : Math.random() - 0.5;
                     });
+
                     const chosen = available[0];
                     db.schedule[friKey] = chosen;
                     db.schedule[satKey] = chosen;
                     shiftCount[chosen]++;
+                    addWeeklyCount(weekKey, chosen);
                     assignedCount++;
                 } else {
                     unassignedCount++;
@@ -771,7 +825,7 @@
         updateAllViews();
 
         if (unassignedCount > 0) {
-            showToast(`שובצו ${assignedCount} משמרות (${unassignedCount} נשארו פנויות מחוסר זמינות)`);
+            showToast(`שובצו ${assignedCount} משמרות (${unassignedCount} נשארו פנויות עקב אילוצים/מגבלת 3 משמרות)`);
         } else if (assignedCount > 0) {
             showToast(`השיבוץ הושלם! שובצו ${assignedCount} משמרות בהצלחה`);
         } else {
