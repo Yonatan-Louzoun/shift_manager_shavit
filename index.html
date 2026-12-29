@@ -199,10 +199,10 @@
         </div>
     </section>
 
-    <!-- טאב לוח שנה חודשי (סינון + צבע ייחודי + ייצוא ליומן .ics) -->
+    <!-- טאב לוח שנה חודשי (מותאם מלא לנייד + סינון לפי חבר צוות + צבע ייחודי לכל עובד) -->
     <section id="view-calendar" class="hidden">
         <div class="bg-white/92 backdrop-blur-md rounded-3xl shadow-soft border border-skyb-100 p-2.5 sm:p-5 md:p-8">
-            <div class="flex justify-between items-center mb-3 md:mb-4 bg-gradient-to-l from-peach-50/80 to-skyb-50/90 p-2 md:p-3 rounded-2xl border border-skyb-100">
+            <div class="flex justify-between items-center mb-3 md:mb-5 bg-gradient-to-l from-peach-50/80 to-skyb-50/90 p-2 md:p-3 rounded-2xl border border-skyb-100">
                 <button onclick="changeCalendarMonth(-1)" class="flex items-center gap-1 md:gap-2 px-3 md:px-4 py-1.5 md:py-2 bg-white/80 hover:bg-white rounded-xl shadow-sm transition text-skyb-700 text-xs md:text-sm font-semibold">
                     <i data-lucide="chevron-right" class="w-4 h-4"></i> <span class="hidden sm:inline">חודש</span> קודם
                 </button>
@@ -212,14 +212,8 @@
                 </button>
             </div>
 
-            <!-- סרגל סינון לפי חבר/ת צוות + כפתור ייצוא ליומן -->
-            <div class="flex flex-col md:flex-row items-center justify-between gap-2.5 mb-3 md:mb-5">
-                <div id="calendarFilterBar" class="flex flex-wrap items-center justify-center md:justify-start gap-1.5 md:gap-2"></div>
-                <button onclick="exportCalendarToICS()" id="exportIcsBtn" class="flex items-center gap-1.5 px-3.5 py-2 bg-mint-500 hover:bg-mint-600 text-white rounded-xl text-xs md:text-sm font-semibold transition shadow-sm shrink-0">
-                    <i data-lucide="calendar-plus" class="w-4 h-4"></i>
-                    <span id="exportIcsLabel">ייצוא ליומן (.ics)</span>
-                </button>
-            </div>
+            <!-- סרגל סינון לפי חבר/ת צוות עם צבע ייחודי לכל אחד -->
+            <div id="calendarFilterBar" class="flex flex-wrap items-center justify-center gap-1.5 md:gap-2 mb-3 md:mb-5"></div>
 
             <!-- רשת מלאה ללא גלילה אופקית -->
             <div class="w-full">
@@ -342,24 +336,16 @@
     // --- Data & Constants ---
     const employees = ['מוריה', 'יונתן', 'אורית', 'ליהיא', 'נויה', 'שקד', 'יסמין', 'הילה'];
 
-    // צבע ייחודי והרמוני לכל חבר/ת צוות
+    // צבע ייחודי והרמוני לכל חבר/ת צוות בהתאם לסגנון אפרסק-תכלת-מנטה
     const employeeColors = {
-        'מוריה': { bg: '#FFF0EA', text: '#B84A27', border: '#FBC7B2', dot: '#F07850' },
-        'יונתן': { bg: '#E7F5FB', text: '#1A6582', border: '#A8DDF0', dot: '#2E9CC4' },
-        'אורית': { bg: '#E7F7F2', text: '#1B6B57', border: '#A8E4D3', dot: '#2BA888' },
-        'ליהיא': { bg: '#F4EEFA', text: '#5D3C82', border: '#D7C1EC', dot: '#8D63BD' },
-        'נויה':  { bg: '#FFF6E5', text: '#9A5F12', border: '#F7D799', dot: '#E09D2B' },
-        'שקד':   { bg: '#FDEFF4', text: '#9C3B5C', border: '#F4C1D3', dot: '#D9638B' },
-        'יסמין': { bg: '#E8F7F7', text: '#1A696B', border: '#A5DFE0', dot: '#2DA3A6' },
-        'הילה':  { bg: '#EFF3FD', text: '#35508C', border: '#C1CFF2', dot: '#5B7FD1' }
-    };
-
-    // שעות המשמרות עבור ייצוא ליומן (.ics)
-    const shiftTimes = {
-        morning1: { title: 'בוקר 1', start: '080000', end: '153000' },
-        morning2: { title: 'בוקר 2', start: '090000', end: '160000' },
-        evening:  { title: 'ערב',    start: '153000', end: '220000' },
-        weekend:  { title: 'סופ״ש',  allDay: true }
+        'מוריה': { bg: '#FFF0EA', text: '#B84A27', border: '#FBC7B2', dot: '#F07850' }, // אפרסק-קורל
+        'יונתן': { bg: '#E7F5FB', text: '#1A6582', border: '#A8DDF0', dot: '#2E9CC4' }, // תכלת שמיים
+        'אורית': { bg: '#E7F7F2', text: '#1B6B57', border: '#A8E4D3', dot: '#2BA888' }, // מנטה רענן
+        'ליהיא': { bg: '#F4EEFA', text: '#5D3C82', border: '#D7C1EC', dot: '#8D63BD' }, // לבנדר עדין
+        'נויה':  { bg: '#FFF6E5', text: '#9A5F12', border: '#F7D799', dot: '#E09D2B' }, // דבש-משמש
+        'שקד':   { bg: '#FDEFF4', text: '#9C3B5C', border: '#F4C1D3', dot: '#D9638B' }, // רוז-פודרה
+        'יסמין': { bg: '#E8F7F7', text: '#1A696B', border: '#A5DFE0', dot: '#2DA3A6' }, // טורקיז-ים
+        'הילה':  { bg: '#EFF3FD', text: '#35508C', border: '#C1CFF2', dot: '#5B7FD1' }  // כחול-פסטל
     };
 
     const weekdayConstraintShifts = [
@@ -440,11 +426,6 @@
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function formatDateCompact(date) {
-        const d = new Date(date);
-        return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
-    }
-
     function formatDateDisplay(date) {
         return `${String(date.getDate()).padStart(2, '0')}/${String(date.getMonth() + 1).padStart(2, '0')}`;
     }
@@ -471,94 +452,6 @@
             toast.classList.add('translate-y-full', 'opacity-0');
             setTimeout(() => toast.classList.add('hidden'), 300);
         }, 2800);
-    }
-
-    // --- Export to Calendar (.ics) ---
-    function exportCalendarToICS() {
-        const year = currentCalendarDate.getFullYear();
-        const month = currentCalendarDate.getMonth();
-        const daysInMonth = new Date(year, month + 1, 0).getDate();
-        const monthStr = String(month + 1).padStart(2, '0');
-        const filterEmp = calendarFilterEmployee;
-
-        const nowStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-        let events = [];
-
-        for (let day = 1; day <= daysInMonth; day++) {
-            const date = new Date(year, month, day);
-            const dateKey = formatDateKey(date);
-            const dayOfWeek = date.getDay();
-
-            if (dayOfWeek === 5 || dayOfWeek === 6) {
-                const emp = db.schedule && db.schedule[`${dateKey}_weekend`];
-                if (!emp) continue;
-                if (filterEmp !== 'all' && emp !== filterEmp) continue;
-
-                const nextDay = new Date(year, month, day + 1);
-                const summary = `משמרת סופ״ש - ${emp}`;
-                events.push([
-                    'BEGIN:VEVENT',
-                    `UID:${dateKey}-weekend-${emp}@shift-manager`,
-                    `DTSTAMP:${nowStamp}`,
-                    `DTSTART;VALUE=DATE:${formatDateCompact(date)}`,
-                    `DTEND;VALUE=DATE:${formatDateCompact(nextDay)}`,
-                    `SUMMARY:${summary}`,
-                    `DESCRIPTION:משמרת סופ״ש (${emp})`,
-                    'END:VEVENT'
-                ].join('\r\n'));
-            } else {
-                ['morning1', 'morning2', 'evening'].forEach(slotId => {
-                    const emp = db.schedule && db.schedule[`${dateKey}_${slotId}`];
-                    if (!emp) return;
-                    if (filterEmp !== 'all' && emp !== filterEmp) return;
-
-                    const info = shiftTimes[slotId];
-                    const compact = formatDateCompact(date);
-                    const summary = `משמרת ${info.title} - ${emp}`;
-                    events.push([
-                        'BEGIN:VEVENT',
-                        `UID:${dateKey}-${slotId}-${emp}@shift-manager`,
-                        `DTSTAMP:${nowStamp}`,
-                        `DTSTART:${compact}T${info.start}`,
-                        `DTEND:${compact}T${info.end}`,
-                        `SUMMARY:${summary}`,
-                        `DESCRIPTION:משמרת ${info.title} (${emp})`,
-                        'END:VEVENT'
-                    ].join('\r\n'));
-                });
-            }
-        }
-
-        if (events.length === 0) {
-            showToast('אין משמרות לייצוא בחודש זה');
-            return;
-        }
-
-        const calName = filterEmp === 'all' ? 'משמרות צוות' : `משמרות - ${filterEmp}`;
-        const icsContent = [
-            'BEGIN:VCALENDAR',
-            'VERSION:2.0',
-            'PRODID:-//Shift Manager//HE',
-            'CALSCALE:GREGORIAN',
-            'METHOD:PUBLISH',
-            `X-WR-CALNAME:${calName}`,
-            'X-WR-TIMEZONE:Asia/Jerusalem',
-            ...events,
-            'END:VCALENDAR'
-        ].join('\r\n');
-
-        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        const fileLabel = filterEmp === 'all' ? 'team' : filterEmp;
-        a.download = `shifts-${fileLabel}-${year}-${monthStr}.ics`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-
-        showToast(`יוצאו ${events.length} משמרות ליומן`);
     }
 
     // --- Manager Auth Logic ---
@@ -1117,7 +1010,7 @@
         autoAssignRange(dates);
     }
 
-    // --- Calendar Logic ---
+    // --- Calendar Logic (סינון לפי חבר צוות + צבע ייחודי לכל עובד) ---
     function setCalendarFilter(emp) {
         if (calendarFilterEmployee === emp && emp !== 'all') {
             calendarFilterEmployee = 'all';
@@ -1130,14 +1023,7 @@
 
     function renderCalendarFilterBar() {
         const bar = document.getElementById('calendarFilterBar');
-        const exportLabel = document.getElementById('exportIcsLabel');
         if (!bar) return;
-
-        if (exportLabel) {
-            exportLabel.textContent = calendarFilterEmployee === 'all'
-                ? 'ייצוא ליומן (.ics)'
-                : `ייצוא משמרות ${calendarFilterEmployee}`;
-        }
 
         const isAll = calendarFilterEmployee === 'all';
         let html = `
@@ -1231,6 +1117,7 @@
                 if (db.schedule && db.schedule[shiftFullKey]) {
                     const assigned = db.schedule[shiftFullKey];
 
+                    // סינון לפי חבר/ת צוות נבחר
                     if (calendarFilterEmployee !== 'all' && assigned !== calendarFilterEmployee) {
                         return;
                     }
