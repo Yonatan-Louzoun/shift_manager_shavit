@@ -161,7 +161,7 @@
         </button>
     </div>
 
-    <!-- טאב אילוצים -->
+    <!-- טאב אילוצים (רק החודש הבא) -->
     <section id="view-constraints" class="block">
         <div class="bg-white/92 backdrop-blur-md rounded-3xl shadow-soft border border-skyb-100 p-4 md:p-8">
             <div class="flex flex-col lg:flex-row justify-between items-center mb-6 md:mb-8 gap-4 bg-gradient-to-l from-peach-50/80 to-skyb-50/90 p-3.5 md:p-4 rounded-2xl border border-skyb-100">
@@ -176,7 +176,7 @@
                         <i data-lucide="chevron-right" class="w-5 h-5"></i>
                     </button>
                     <div class="text-center min-w-[150px] md:min-w-[190px]">
-                        <span class="block text-[11px] font-medium text-ink-500">שבוע נבחר</span>
+                        <span class="block text-[11px] font-medium text-ink-500">אילוצים לחודש הבא</span>
                         <span id="constraintsWeekLabel" class="font-display font-bold text-sm md:text-base text-ink-900"></span>
                     </div>
                     <button onclick="changeConstraintsWeek(1)" class="p-2 hover:bg-skyb-50 rounded-xl transition text-skyb-700">
@@ -199,7 +199,7 @@
         </div>
     </section>
 
-    <!-- טאב לוח שנה חודשי (מותאם מלא לנייד) -->
+    <!-- טאב לוח שנה חודשי (מותאם מלא לנייד, כולל דפדוף אחורה לחודשים קודמים) -->
     <section id="view-calendar" class="hidden">
         <div class="bg-white/92 backdrop-blur-md rounded-3xl shadow-soft border border-skyb-100 p-2.5 sm:p-5 md:p-8">
             <div class="flex justify-between items-center mb-4 md:mb-6 bg-gradient-to-l from-peach-50/80 to-skyb-50/90 p-2 md:p-3 rounded-2xl border border-skyb-100">
@@ -240,7 +240,7 @@
             </button>
         </div>
 
-        <!-- תת-טאב שיבוץ שבועי -->
+        <!-- תת-טאב שיבוץ שבועי (כולל דפדוף אחורה לחודשים קודמים לצורך החלפות) -->
         <div id="view-schedule" class="block">
             <div class="bg-white/92 backdrop-blur-md rounded-3xl shadow-soft border border-skyb-100 p-4 md:p-8">
                 <div class="flex flex-col md:flex-row justify-between items-center mb-6 md:mb-8 gap-4">
@@ -361,8 +361,11 @@
     let db = { constraints: {}, schedule: {} };
     const now = new Date();
     const firstOfNextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+    const lastOfNextMonth = new Date(now.getFullYear(), now.getMonth() + 2, 0);
 
+    // אילוצים נעולים על החודש הבא בלבד
     let currentConstraintsDate = getStartOfWeek(firstOfNextMonth);
+    // שיבוץ שבועי, לוח חודשי וסטטיסטיקה פתוחים גם אחורה לחודשים קודמים (להחלפות משמרות)
     let currentScheduleDate = getStartOfWeek(firstOfNextMonth);
     let currentCalendarDate = new Date(now.getFullYear(), now.getMonth() + 1, 1);
     let currentStatsDate = new Date(now.getFullYear(), now.getMonth() + 1, 1);
@@ -527,7 +530,7 @@
         lucide.createIcons();
     }
 
-    // --- Constraints Logic ---
+    // --- Constraints Logic (רק החודש הבא) ---
     function populateEmployees() {
         const select = document.getElementById('empSelect');
         employees.forEach(emp => {
@@ -539,7 +542,12 @@
     }
 
     function changeConstraintsWeek(offset) {
-        currentConstraintsDate.setDate(currentConstraintsDate.getDate() + (offset * 7));
+        const nextDate = new Date(currentConstraintsDate);
+        nextDate.setDate(nextDate.getDate() + (offset * 7));
+        const minWeekStart = getStartOfWeek(firstOfNextMonth);
+        const maxWeekStart = getStartOfWeek(lastOfNextMonth);
+        if (nextDate < minWeekStart || nextDate > maxWeekStart) return;
+        currentConstraintsDate = nextDate;
         renderConstraints();
         lucide.createIcons();
     }
@@ -551,9 +559,23 @@
         const grid = document.getElementById('constraintsGrid');
         const label = document.getElementById('constraintsWeekLabel');
 
-        const endOfWeek = new Date(currentConstraintsDate);
-        endOfWeek.setDate(endOfWeek.getDate() + 6);
-        label.textContent = `${formatDateDisplay(currentConstraintsDate)} - ${formatDateDisplay(endOfWeek)}`;
+        // מסנן רק ימים ששייכים לחודש הבא
+        const visibleDates = [];
+        for (let i = 0; i < 7; i++) {
+            const d = new Date(currentConstraintsDate);
+            d.setDate(d.getDate() + i);
+            if (d >= firstOfNextMonth && d <= lastOfNextMonth) {
+                visibleDates.push({ date: d, dayIndex: i });
+            }
+        }
+
+        if (visibleDates.length > 0) {
+            const firstVis = visibleDates[0].date;
+            const lastVis = visibleDates[visibleDates.length - 1].date;
+            label.textContent = `${formatDateDisplay(firstVis)} - ${formatDateDisplay(lastVis)}`;
+        } else {
+            label.textContent = '';
+        }
 
         if (!emp) {
             noEmp.classList.remove('hidden');
@@ -567,9 +589,7 @@
 
         const empConstraints = (db.constraints && db.constraints[emp]) || [];
 
-        for (let i = 0; i < 7; i++) {
-            const currentDate = new Date(currentConstraintsDate);
-            currentDate.setDate(currentDate.getDate() + i);
+        visibleDates.forEach(({ date: currentDate, dayIndex: i }) => {
             const dateKey = formatDateKey(currentDate);
             const isWeekend = (i === 5 || i === 6);
 
@@ -618,7 +638,7 @@
             });
 
             grid.appendChild(dayCard);
-        }
+        });
     }
 
     function toggleConstraint(emp, shiftFullKey, isChecked) {
@@ -633,7 +653,7 @@
         saveData();
     }
 
-    // --- Schedule Logic ---
+    // --- Schedule Logic (פתוח גם לחודשים קודמים לצורך החלפות משמרות) ---
     function changeScheduleWeek(offset) {
         currentScheduleDate.setDate(currentScheduleDate.getDate() + (offset * 7));
         renderSchedule();
