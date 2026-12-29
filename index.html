@@ -199,10 +199,10 @@
         </div>
     </section>
 
-    <!-- טאב לוח שנה חודשי (מותאם מלא לנייד, כולל דפדוף אחורה לחודשים קודמים) -->
+    <!-- טאב לוח שנה חודשי (מותאם מלא לנייד + סינון לפי חבר צוות + צבע ייחודי לכל עובד) -->
     <section id="view-calendar" class="hidden">
         <div class="bg-white/92 backdrop-blur-md rounded-3xl shadow-soft border border-skyb-100 p-2.5 sm:p-5 md:p-8">
-            <div class="flex justify-between items-center mb-4 md:mb-6 bg-gradient-to-l from-peach-50/80 to-skyb-50/90 p-2 md:p-3 rounded-2xl border border-skyb-100">
+            <div class="flex justify-between items-center mb-3 md:mb-5 bg-gradient-to-l from-peach-50/80 to-skyb-50/90 p-2 md:p-3 rounded-2xl border border-skyb-100">
                 <button onclick="changeCalendarMonth(-1)" class="flex items-center gap-1 md:gap-2 px-3 md:px-4 py-1.5 md:py-2 bg-white/80 hover:bg-white rounded-xl shadow-sm transition text-skyb-700 text-xs md:text-sm font-semibold">
                     <i data-lucide="chevron-right" class="w-4 h-4"></i> <span class="hidden sm:inline">חודש</span> קודם
                 </button>
@@ -212,12 +212,8 @@
                 </button>
             </div>
 
-            <!-- מקרא צבעים מרענן -->
-            <div class="flex flex-wrap items-center justify-center gap-3 md:gap-6 mb-3 md:mb-5 text-[11px] md:text-xs text-ink-700 font-semibold">
-                <span class="flex items-center gap-1.5 bg-peach-50 px-2.5 py-1 rounded-full border border-peach-200"><span class="w-2.5 h-2.5 rounded-full bg-peach-500"></span> בוקר</span>
-                <span class="flex items-center gap-1.5 bg-skyb-50 px-2.5 py-1 rounded-full border border-skyb-200"><span class="w-2.5 h-2.5 rounded-full bg-skyb-500"></span> ערב</span>
-                <span class="flex items-center gap-1.5 bg-mint-50 px-2.5 py-1 rounded-full border border-mint-100"><span class="w-2.5 h-2.5 rounded-full bg-mint-500"></span> סופ״ש</span>
-            </div>
+            <!-- סרגל סינון לפי חבר/ת צוות עם צבע ייחודי לכל אחד -->
+            <div id="calendarFilterBar" class="flex flex-wrap items-center justify-center gap-1.5 md:gap-2 mb-3 md:mb-5"></div>
 
             <!-- רשת מלאה ללא גלילה אופקית -->
             <div class="w-full">
@@ -240,7 +236,7 @@
             </button>
         </div>
 
-        <!-- תת-טאב שיבוץ שבועי (כולל דפדוף אחורה לחודשים קודמים לצורך החלפות) -->
+        <!-- תת-טאב שיבוץ שבועי -->
         <div id="view-schedule" class="block">
             <div class="bg-white/92 backdrop-blur-md rounded-3xl shadow-soft border border-skyb-100 p-4 md:p-8">
                 <div class="flex flex-col md:flex-row justify-between items-center mb-6 md:mb-8 gap-4">
@@ -340,6 +336,18 @@
     // --- Data & Constants ---
     const employees = ['מוריה', 'יונתן', 'אורית', 'ליהיא', 'נויה', 'שקד', 'יסמין', 'הילה'];
 
+    // צבע ייחודי והרמוני לכל חבר/ת צוות בהתאם לסגנון אפרסק-תכלת-מנטה
+    const employeeColors = {
+        'מוריה': { bg: '#FFF0EA', text: '#B84A27', border: '#FBC7B2', dot: '#F07850' }, // אפרסק-קורל
+        'יונתן': { bg: '#E7F5FB', text: '#1A6582', border: '#A8DDF0', dot: '#2E9CC4' }, // תכלת שמיים
+        'אורית': { bg: '#E7F7F2', text: '#1B6B57', border: '#A8E4D3', dot: '#2BA888' }, // מנטה רענן
+        'ליהיא': { bg: '#F4EEFA', text: '#5D3C82', border: '#D7C1EC', dot: '#8D63BD' }, // לבנדר עדין
+        'נויה':  { bg: '#FFF6E5', text: '#9A5F12', border: '#F7D799', dot: '#E09D2B' }, // דבש-משמש
+        'שקד':   { bg: '#FDEFF4', text: '#9C3B5C', border: '#F4C1D3', dot: '#D9638B' }, // רוז-פודרה
+        'יסמין': { bg: '#E8F7F7', text: '#1A696B', border: '#A5DFE0', dot: '#2DA3A6' }, // טורקיז-ים
+        'הילה':  { bg: '#EFF3FD', text: '#35508C', border: '#C1CFF2', dot: '#5B7FD1' }  // כחול-פסטל
+    };
+
     const weekdayConstraintShifts = [
         { id: 'morning', name: 'בוקר', icon: 'sun' },
         { id: 'evening', name: 'ערב', icon: 'moon' }
@@ -363,12 +371,11 @@
     const firstOfNextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
     const lastOfNextMonth = new Date(now.getFullYear(), now.getMonth() + 2, 0);
 
-    // אילוצים נעולים על החודש הבא בלבד
     let currentConstraintsDate = getStartOfWeek(firstOfNextMonth);
-    // שיבוץ שבועי, לוח חודשי וסטטיסטיקה פתוחים גם אחורה לחודשים קודמים (להחלפות משמרות)
     let currentScheduleDate = getStartOfWeek(firstOfNextMonth);
     let currentCalendarDate = new Date(now.getFullYear(), now.getMonth() + 1, 1);
     let currentStatsDate = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+    let calendarFilterEmployee = 'all';
     let isManagerUnlocked = false;
     let activeAdminSubTab = 'schedule';
 
@@ -559,7 +566,6 @@
         const grid = document.getElementById('constraintsGrid');
         const label = document.getElementById('constraintsWeekLabel');
 
-        // מסנן רק ימים ששייכים לחודש הבא
         const visibleDates = [];
         for (let i = 0; i < 7; i++) {
             const d = new Date(currentConstraintsDate);
@@ -653,7 +659,7 @@
         saveData();
     }
 
-    // --- Schedule Logic (פתוח גם לחודשים קודמים לצורך החלפות משמרות) ---
+    // --- Schedule Logic ---
     function changeScheduleWeek(offset) {
         currentScheduleDate.setDate(currentScheduleDate.getDate() + (offset * 7));
         renderSchedule();
@@ -818,7 +824,7 @@
         showToast('השיבוצים של השבוע נוקו');
     }
 
-    // --- Auto Assign Logic (זמין רק לניהול) ---
+    // --- Auto Assign Logic ---
     function autoAssignRange(datesList) {
         if (!db.schedule) db.schedule = {};
         if (!db.constraints) db.constraints = {};
@@ -1004,7 +1010,53 @@
         autoAssignRange(dates);
     }
 
-    // --- Calendar Logic (מותאם מלא לנייד ללא גלילה אופקית) ---
+    // --- Calendar Logic (סינון לפי חבר צוות + צבע ייחודי לכל עובד) ---
+    function setCalendarFilter(emp) {
+        if (calendarFilterEmployee === emp && emp !== 'all') {
+            calendarFilterEmployee = 'all';
+        } else {
+            calendarFilterEmployee = emp;
+        }
+        renderCalendar();
+        lucide.createIcons();
+    }
+
+    function renderCalendarFilterBar() {
+        const bar = document.getElementById('calendarFilterBar');
+        if (!bar) return;
+
+        const isAll = calendarFilterEmployee === 'all';
+        let html = `
+            <button onclick="setCalendarFilter('all')"
+                class="px-3 py-1.5 rounded-full text-xs md:text-sm font-semibold transition border shadow-sm ${
+                    isAll
+                        ? 'bg-ink-900 text-white border-ink-900'
+                        : 'bg-white text-ink-700 border-skyb-200 hover:bg-skyb-50'
+                }">
+                הכל
+            </button>
+        `;
+
+        employees.forEach(emp => {
+            const c = employeeColors[emp] || { bg: '#EDF8FC', text: '#1B6582', border: '#A8DDF0', dot: '#2E9CC4' };
+            const isActive = calendarFilterEmployee === emp;
+            const style = isActive
+                ? `background-color: ${c.dot}; color: #FFFFFF; border-color: ${c.dot}; box-shadow: 0 4px 12px -3px ${c.dot}80;`
+                : `background-color: ${c.bg}; color: ${c.text}; border-color: ${c.border};`;
+
+            html += `
+                <button onclick="setCalendarFilter('${emp}')"
+                    class="flex items-center gap-1.5 px-2.5 md:px-3 py-1.5 rounded-full text-xs md:text-sm font-semibold transition border hover:opacity-90"
+                    style="${style}">
+                    <span class="w-2 h-2 rounded-full" style="background-color: ${isActive ? '#FFFFFF' : c.dot};"></span>
+                    ${emp}
+                </button>
+            `;
+        });
+
+        bar.innerHTML = html;
+    }
+
     function changeCalendarMonth(offset) {
         currentCalendarDate.setMonth(currentCalendarDate.getMonth() + offset);
         renderCalendar();
@@ -1012,6 +1064,8 @@
     }
 
     function renderCalendar() {
+        renderCalendarFilterBar();
+
         const grid = document.getElementById('calendarGrid');
         const label = document.getElementById('calendarMonthLabel');
         const year = currentCalendarDate.getFullYear();
@@ -1050,42 +1104,45 @@
             dayHeader.textContent = day;
             cell.appendChild(dayHeader);
 
-            if (isWeekend) {
-                const shiftFullKey = `${dateKey}_weekend`;
+            const items = isWeekend
+                ? [{ id: 'weekend', short: 'ס', constraintId: 'weekend' }]
+                : [
+                    { id: 'morning1', short: 'ב1', constraintId: 'morning' },
+                    { id: 'morning2', short: 'ב2', constraintId: 'morning' },
+                    { id: 'evening', short: 'ע', constraintId: 'evening' }
+                ];
+
+            items.forEach(item => {
+                const shiftFullKey = `${dateKey}_${item.id}`;
                 if (db.schedule && db.schedule[shiftFullKey]) {
                     const assigned = db.schedule[shiftFullKey];
-                    const hasConflict = db.constraints && db.constraints[assigned] && db.constraints[assigned].includes(shiftFullKey);
+
+                    // סינון לפי חבר/ת צוות נבחר
+                    if (calendarFilterEmployee !== 'all' && assigned !== calendarFilterEmployee) {
+                        return;
+                    }
+
+                    const hasConflict = db.constraints && db.constraints[assigned] && db.constraints[assigned].includes(`${dateKey}_${item.constraintId}`);
+                    const c = employeeColors[assigned] || { bg: '#EDF8FC', text: '#1B6582', border: '#A8DDF0', dot: '#2E9CC4' };
+
                     const shiftDiv = document.createElement('div');
-                    shiftDiv.className = `text-[9px] md:text-xs px-1 py-0.5 md:px-1.5 md:py-1 rounded-md flex items-center justify-between leading-tight font-semibold ${
-                        hasConflict
-                            ? 'bg-rose-100 text-rose-800 border border-rose-200 font-bold'
-                            : 'bg-mint-50 text-mint-700 border border-mint-100'
+                    shiftDiv.className = `text-[8.5px] sm:text-[10px] md:text-xs px-1 py-0.5 md:px-1.5 md:py-1 rounded-md flex items-center justify-between gap-0.5 leading-tight font-semibold border ${
+                        hasConflict ? 'bg-rose-100 text-rose-800 border-rose-300 font-bold' : ''
                     }`;
-                    shiftDiv.innerHTML = `<span class="truncate">${assigned}</span>`;
+
+                    if (!hasConflict) {
+                        shiftDiv.style.backgroundColor = c.bg;
+                        shiftDiv.style.color = c.text;
+                        shiftDiv.style.borderColor = c.border;
+                    }
+
+                    shiftDiv.innerHTML = `
+                        <span class="truncate">${assigned}</span>
+                        <span class="hidden sm:inline text-[9px] opacity-65 shrink-0">${item.short}</span>
+                    `;
                     cell.appendChild(shiftDiv);
                 }
-            } else {
-                const weekdayItems = [
-                    { id: 'morning1', constraintId: 'morning', cls: 'bg-peach-50 text-peach-700 border border-peach-200/80' },
-                    { id: 'morning2', constraintId: 'morning', cls: 'bg-peach-50 text-peach-700 border border-peach-200/80' },
-                    { id: 'evening', constraintId: 'evening', cls: 'bg-skyb-50 text-skyb-700 border border-skyb-200/80' }
-                ];
-                weekdayItems.forEach(item => {
-                    const shiftFullKey = `${dateKey}_${item.id}`;
-                    if (db.schedule && db.schedule[shiftFullKey]) {
-                        const assigned = db.schedule[shiftFullKey];
-                        const hasConflict = db.constraints && db.constraints[assigned] && db.constraints[assigned].includes(`${dateKey}_${item.constraintId}`);
-                        const shiftDiv = document.createElement('div');
-                        shiftDiv.className = `text-[8.5px] sm:text-[10px] md:text-xs px-1 py-0.5 md:px-1.5 md:py-1 rounded-md flex items-center justify-between leading-tight font-semibold ${
-                            hasConflict
-                                ? 'bg-rose-100 text-rose-800 border border-rose-200 font-bold'
-                                : item.cls
-                        }`;
-                        shiftDiv.innerHTML = `<span class="truncate">${assigned}</span>`;
-                        cell.appendChild(shiftDiv);
-                    }
-                });
-            }
+            });
 
             grid.appendChild(cell);
         }
@@ -1145,6 +1202,7 @@
 
         employees.forEach(emp => {
             const s = stats[emp];
+            const c = employeeColors[emp] || { dot: '#2E9CC4' };
             const tr = document.createElement('tr');
             tr.className = 'hover:bg-skyb-50/50 transition-colors';
 
@@ -1153,7 +1211,12 @@
             const weekendsClass = s.weekends > 0 ? 'font-bold text-mint-700 bg-mint-50/70' : 'text-skyb-200';
 
             tr.innerHTML = `
-                <td class="px-3 md:px-5 py-3.5 font-bold text-ink-900 border-l border-skyb-100">${emp}</td>
+                <td class="px-3 md:px-5 py-3.5 font-bold text-ink-900 border-l border-skyb-100">
+                    <span class="inline-flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${c.dot};"></span>
+                        ${emp}
+                    </span>
+                </td>
                 <td class="px-3 md:px-5 py-3.5 text-center border-l border-skyb-100 ${totalClass}">${s.total}</td>
                 <td class="px-3 md:px-5 py-3.5 text-center border-l border-skyb-100 ${eveningClass}">${s.evenings}</td>
                 <td class="px-3 md:px-5 py-3.5 text-center ${weekendsClass}">${s.weekends}</td>
