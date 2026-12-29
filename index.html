@@ -109,7 +109,7 @@
                         <i data-lucide="chevron-right" class="w-5 h-5"></i>
                     </button>
                     <div class="text-center min-w-[150px] md:min-w-[200px]">
-                        <span class="block text-xs text-slate-500">שבוע בחודש הבא</span>
+                        <span class="block text-xs text-slate-500">שבוע נבחר</span>
                         <span id="constraintsWeekLabel" class="font-bold text-sm md:text-base text-slate-800"></span>
                     </div>
                     <button onclick="changeConstraintsWeek(1)" class="p-2 hover:bg-slate-100 rounded-lg transition text-slate-600">
@@ -180,12 +180,6 @@
                     </div>
 
                     <div class="flex flex-wrap gap-2 md:gap-3 justify-center">
-                        <!-- כפתור זמני חד פעמי לטעינת JSON של ינואר 2027 -->
-                        <button onclick="importJan2027Once()" class="flex items-center gap-1.5 md:gap-2 px-3 md:px-4 py-2 md:py-2.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-xs md:text-sm font-medium transition shadow-sm">
-                            <i data-lucide="upload" class="w-4 h-4"></i>
-                            טען JSON ינואר (חד-פעמי)
-                        </button>
-
                         <button onclick="clearWeek()" class="flex items-center gap-1.5 md:gap-2 px-3 md:px-4 py-2 md:py-2.5 bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 rounded-xl text-xs md:text-sm font-medium transition">
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                             נקה שבוע
@@ -289,10 +283,8 @@
     let db = { constraints: {}, schedule: {} };
     const now = new Date();
     const firstOfNextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
-    const targetConstraintMonth = firstOfNextMonth.getMonth();
-    const targetConstraintYear = firstOfNextMonth.getFullYear();
 
-    // גם אילוצים וגם שיבוץ שבועי מתחילים מהחודש הבא
+    // כל התצוגות נפתחות כברירת מחדל על החודש הבא
     let currentConstraintsDate = getStartOfWeek(firstOfNextMonth);
     let currentScheduleDate = getStartOfWeek(firstOfNextMonth);
     let currentCalendarDate = new Date(now.getFullYear(), now.getMonth() + 1, 1);
@@ -333,92 +325,6 @@
         lucide.createIcons();
         populateEmployees();
         listenForChanges();
-    }
-
-    // --- פונקציה חד פעמית לטעינת ינואר 2027 ---
-    function importJan2027Once() {
-        if (!confirm('האם לטעון את כל השיבוצים של ינואר 2027 ל-Firebase?')) return;
-        const jan2027 = {
-            "2027-01-01_weekend": "ליהיא",
-            "2027-01-02_weekend": "ליהיא",
-            "2027-01-03_morning1": "יונתן",
-            "2027-01-03_morning2": "נויה",
-            "2027-01-03_evening": "אורית",
-            "2027-01-04_morning1": "שקד",
-            "2027-01-04_morning2": "ליהיא",
-            "2027-01-04_evening": "הילה",
-            "2027-01-05_morning1": "שקד",
-            "2027-01-05_morning2": "יסמין",
-            "2027-01-05_evening": "נויה",
-            "2027-01-06_morning1": "הילה",
-            "2027-01-06_morning2": "שקד",
-            "2027-01-06_evening": "אורית",
-            "2027-01-07_morning1": "ליהיא",
-            "2027-01-07_morning2": "אורית",
-            "2027-01-07_evening": "שקד",
-            "2027-01-08_weekend": "יסמין",
-            "2027-01-09_weekend": "יסמין",
-            "2027-01-10_morning1": "מוריה",
-            "2027-01-10_morning2": "יונתן",
-            "2027-01-10_evening": "יסמין",
-            "2027-01-11_morning1": "יונתן",
-            "2027-01-11_morning2": "נויה",
-            "2027-01-11_evening": "מוריה",
-            "2027-01-12_morning1": "נויה",
-            "2027-01-12_morning2": "מוריה",
-            "2027-01-12_evening": "יסמין",
-            "2027-01-13_morning1": "אורית",
-            "2027-01-13_morning2": "מוריה",
-            "2027-01-13_evening": "נויה",
-            "2027-01-14_morning1": "אורית",
-            "2027-01-14_morning2": "הילה",
-            "2027-01-14_evening": "יונתן",
-            "2027-01-15_weekend": "הילה",
-            "2027-01-16_weekend": "הילה",
-            "2027-01-17_morning1": "יונתן",
-            "2027-01-17_morning2": "הילה",
-            "2027-01-17_evening": "שקד",
-            "2027-01-18_morning1": "אורית",
-            "2027-01-18_morning2": "יסמין",
-            "2027-01-18_evening": "מוריה",
-            "2027-01-19_morning1": "ליהיא",
-            "2027-01-19_morning2": "שקד",
-            "2027-01-19_evening": "הילה",
-            "2027-01-20_morning1": "מוריה",
-            "2027-01-20_morning2": "יסמין",
-            "2027-01-20_evening": "אורית",
-            "2027-01-21_morning1": "יונתן",
-            "2027-01-21_morning2": "נויה",
-            "2027-01-21_evening": "ליהיא",
-            "2027-01-22_weekend": "נויה",
-            "2027-01-23_weekend": "נויה",
-            "2027-01-24_morning1": "מוריה",
-            "2027-01-24_morning2": "יסמין",
-            "2027-01-24_evening": "אורית",
-            "2027-01-25_morning1": "ליהיא",
-            "2027-01-25_morning2": "הילה",
-            "2027-01-25_evening": "נויה",
-            "2027-01-26_morning1": "שקד",
-            "2027-01-26_morning2": "ליהיא",
-            "2027-01-26_evening": "יונתן",
-            "2027-01-27_morning1": "הילה",
-            "2027-01-27_morning2": "נויה",
-            "2027-01-27_evening": "יסמין",
-            "2027-01-28_morning1": "ליהיא",
-            "2027-01-28_morning2": "יונתן",
-            "2027-01-28_evening": "מוריה",
-            "2027-01-29_weekend": "מוריה",
-            "2027-01-30_weekend": "מוריה",
-            "2027-01-31_morning1": "שקד",
-            "2027-01-31_morning2": "הילה",
-            "2027-01-31_evening": "יסמין"
-        };
-
-        if (!db.schedule) db.schedule = {};
-        Object.assign(db.schedule, jan2027);
-        saveData();
-        updateAllViews();
-        showToast('השיבוצים של ינואר 2027 נטענו ונשמרו בענן בהצלחה!');
     }
 
     // --- Utils ---
@@ -544,7 +450,7 @@
         lucide.createIcons();
     }
 
-    // --- Constraints Logic (ללא הצגת ימים מהחודש הקודם) ---
+    // --- Constraints Logic (נפתח על החודש הבא, ומאפשר לדפדף גם אחורה) ---
     function populateEmployees() {
         const select = document.getElementById('empSelect');
         employees.forEach(emp => {
@@ -556,12 +462,7 @@
     }
 
     function changeConstraintsWeek(offset) {
-        const nextDate = new Date(currentConstraintsDate);
-        nextDate.setDate(nextDate.getDate() + (offset * 7));
-        // מניעת חזרה לשבועות שלפני החודש הבא
-        const minWeekStart = getStartOfWeek(firstOfNextMonth);
-        if (nextDate < minWeekStart) return;
-        currentConstraintsDate = nextDate;
+        currentConstraintsDate.setDate(currentConstraintsDate.getDate() + (offset * 7));
         renderConstraints();
         lucide.createIcons();
     }
@@ -573,23 +474,9 @@
         const grid = document.getElementById('constraintsGrid');
         const label = document.getElementById('constraintsWeekLabel');
 
-        // חישוב טווח תאריכים שמוצג (מדלג על ימים שלפני ה-1 בחודש הבא)
-        const visibleDates = [];
-        for (let i = 0; i < 7; i++) {
-            const d = new Date(currentConstraintsDate);
-            d.setDate(d.getDate() + i);
-            if (d >= firstOfNextMonth) {
-                visibleDates.push({ date: d, dayIndex: i });
-            }
-        }
-
-        if (visibleDates.length > 0) {
-            const firstVis = visibleDates[0].date;
-            const lastVis = visibleDates[visibleDates.length - 1].date;
-            label.textContent = `${formatDateDisplay(firstVis)} - ${formatDateDisplay(lastVis)}`;
-        } else {
-            label.textContent = '';
-        }
+        const endOfWeek = new Date(currentConstraintsDate);
+        endOfWeek.setDate(endOfWeek.getDate() + 6);
+        label.textContent = `${formatDateDisplay(currentConstraintsDate)} - ${formatDateDisplay(endOfWeek)}`;
 
         if (!emp) {
             noEmp.classList.remove('hidden');
@@ -603,7 +490,9 @@
 
         const empConstraints = (db.constraints && db.constraints[emp]) || [];
 
-        visibleDates.forEach(({ date: currentDate, dayIndex: i }) => {
+        for (let i = 0; i < 7; i++) {
+            const currentDate = new Date(currentConstraintsDate);
+            currentDate.setDate(currentDate.getDate() + i);
             const dateKey = formatDateKey(currentDate);
             const isWeekend = (i === 5 || i === 6);
 
@@ -644,7 +533,7 @@
             });
 
             grid.appendChild(dayCard);
-        });
+        }
     }
 
     function toggleConstraint(emp, shiftFullKey, isChecked) {
