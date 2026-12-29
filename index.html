@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ניהול משמרות Pro - צוות אונליין</title>
+    <title>משמרות • לו״ז צוות</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -16,9 +16,21 @@
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Rubik', 'sans-serif'] },
+                    fontFamily: {
+                        sans: ['Heebo', 'Rubik', 'sans-serif'],
+                        display: ['Rubik', 'Heebo', 'sans-serif']
+                    },
                     colors: {
-                        primary: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8' }
+                        sand: { 50: '#FBF9F6', 100: '#F4EFE9', 200: '#E8DFD5', 300: '#D6C7B8' },
+                        clay: { 50: '#FBF2EF', 100: '#F5E1DA', 400: '#D4836B', 500: '#C06C54', 600: '#A85740', 700: '#8C4531' },
+                        sage: { 50: '#F0F5F1', 100: '#DCE8DF', 600: '#49735A', 700: '#395C47' },
+                        plum: { 50: '#F5F2F8', 100: '#E7E0EE', 600: '#64527E', 700: '#4F4065' },
+                        linen: { 50: '#FEF7EC', 100: '#FBEBD1', 600: '#A3661A', 700: '#825011' },
+                        ink: { 500: '#7C726B', 700: '#4A423D', 900: '#2E2724' }
+                    },
+                    boxShadow: {
+                        soft: '0 8px 30px -12px rgba(46, 39, 36, 0.07)',
+                        card: '0 2px 12px -4px rgba(46, 39, 36, 0.05)'
                     }
                 }
             }
@@ -26,16 +38,26 @@
     </script>
 
     <style>
-        body { background-color: #f8fafc; -webkit-font-smoothing: antialiased; }
-        .tab-btn { position: relative; transition: all 0.3s ease; }
-        .tab-active { color: #2563eb; font-weight: 600; }
-        .tab-active::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 3px; background-color: #3b82f6; border-radius: 3px 3px 0 0; }
-        .tab-inactive { color: #64748b; }
-        .tab-inactive:hover { color: #334155; }
+        body {
+            background-color: #FBF9F6;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(245, 225, 218, 0.45) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(220, 232, 223, 0.45) 0px, transparent 50%);
+            background-attachment: fixed;
+            -webkit-font-smoothing: antialiased;
+        }
+        .tab-btn { position: relative; transition: all 0.25s ease; }
+        .tab-active {
+            background-color: #C06C54;
+            color: #FFFFFF;
+            box-shadow: 0 6px 16px -6px rgba(192, 108, 84, 0.55);
+        }
+        .tab-inactive { color: #7C726B; }
+        .tab-inactive:hover { background-color: #F4EFE9; color: #2E2724; }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        ::-webkit-scrollbar-track { background: #F4EFE9; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb { background: #D6C7B8; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #C06C54; }
     </style>
 
     <script type="module">
@@ -61,90 +83,104 @@
         window.database = database;
     </script>
 </head>
-<body class="text-slate-800">
+<body class="text-ink-900 min-h-screen">
 
 <div class="max-w-7xl mx-auto p-3 md:p-8">
 
-    <header class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 md:p-6 mb-4 md:mb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <div class="flex items-center gap-3 md:gap-4">
-            <div class="bg-primary-50 p-2.5 md:p-3 rounded-xl text-primary-600 relative">
-                <i data-lucide="calendar-clock" class="w-6 h-6 md:w-8 md:h-8"></i>
-                <span class="absolute top-0 right-0 w-2.5 h-2.5 md:w-3 md:h-3 bg-emerald-500 border-2 border-white rounded-full animate-pulse"></span>
+    <!-- Header -->
+    <header class="bg-white/90 backdrop-blur-md rounded-3xl shadow-soft border border-sand-200/80 p-4 md:p-6 mb-4 md:mb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div class="flex items-center gap-3.5 md:gap-4">
+            <div class="bg-clay-50 border border-clay-100 p-3 md:p-3.5 rounded-2xl text-clay-500 relative">
+                <i data-lucide="calendar-heart" class="w-6 h-6 md:w-7 md:h-7"></i>
+                <span class="absolute -top-1 -right-1 w-3 h-3 bg-sage-600 border-2 border-white rounded-full"></span>
             </div>
             <div>
-                <h1 class="text-xl md:text-2xl font-bold text-slate-900">מערכת משמרות משותפת</h1>
-                <p class="text-slate-500 text-xs md:text-sm mt-0.5">מסונכרן בזמן אמת לכל חברי הצוות</p>
+                <h1 class="font-display text-xl md:text-2xl font-bold text-ink-900 tracking-tight">לו״ז המשמרות שלנו</h1>
+                <p class="text-ink-500 text-xs md:text-sm mt-0.5 flex items-center gap-1.5">
+                    <span class="inline-block w-1.5 h-1.5 rounded-full bg-sage-600"></span>
+                    מסונכרן בזמן אמת לכל הצוות
+                </p>
             </div>
         </div>
     </header>
 
     <!-- תפריט ניווט ראשי -->
-    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 px-4 md:px-6 pt-3 md:pt-4 mb-4 md:mb-8 flex gap-5 md:gap-8 border-b-2 overflow-x-auto">
-        <button onclick="switchTab('constraints')" id="tab-constraints" class="tab-btn tab-active pb-3 md:pb-4 px-1 md:px-2 text-sm md:text-lg flex items-center gap-1.5 md:gap-2 whitespace-nowrap">
-            <i data-lucide="user-x" class="w-4 h-4 md:w-5 md:h-5"></i>
-            אילוצי עובדים
+    <div class="bg-white/90 backdrop-blur-md rounded-2xl shadow-card border border-sand-200/80 p-1.5 mb-5 md:mb-7 inline-flex w-full sm:w-auto gap-1.5 overflow-x-auto">
+        <button onclick="switchTab('constraints')" id="tab-constraints" class="tab-btn tab-active flex-1 sm:flex-initial py-2.5 px-4 md:px-6 rounded-xl text-sm md:text-base font-medium flex items-center justify-center gap-2 whitespace-nowrap">
+            <i data-lucide="calendar-off" class="w-4 h-4"></i>
+            אילוצים
         </button>
-        <button onclick="switchTab('calendar')" id="tab-calendar" class="tab-btn tab-inactive pb-3 md:pb-4 px-1 md:px-2 text-sm md:text-lg flex items-center gap-1.5 md:gap-2 whitespace-nowrap">
-            <i data-lucide="calendar-days" class="w-4 h-4 md:w-5 md:h-5"></i>
-            לוח שנה חודשי
+        <button onclick="switchTab('calendar')" id="tab-calendar" class="tab-btn tab-inactive flex-1 sm:flex-initial py-2.5 px-4 md:px-6 rounded-xl text-sm md:text-base font-medium flex items-center justify-center gap-2 whitespace-nowrap">
+            <i data-lucide="calendar-days" class="w-4 h-4"></i>
+            לוח חודשי
         </button>
-        <button onclick="switchTab('admin')" id="tab-admin" class="tab-btn tab-inactive pb-3 md:pb-4 px-1 md:px-2 text-sm md:text-lg flex items-center gap-1.5 md:gap-2 whitespace-nowrap">
-            <i data-lucide="shield-check" class="w-4 h-4 md:w-5 md:h-5"></i>
+        <button onclick="switchTab('admin')" id="tab-admin" class="tab-btn tab-inactive flex-1 sm:flex-initial py-2.5 px-4 md:px-6 rounded-xl text-sm md:text-base font-medium flex items-center justify-center gap-2 whitespace-nowrap">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
             ניהול
         </button>
     </div>
 
     <!-- טאב אילוצים -->
     <section id="view-constraints" class="block">
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 md:p-8">
-            <div class="flex flex-col lg:flex-row justify-between items-center mb-6 md:mb-8 gap-4 md:gap-6 bg-slate-50 p-3 md:p-4 rounded-xl border border-slate-100">
+        <div class="bg-white/95 rounded-3xl shadow-soft border border-sand-200/80 p-4 md:p-8">
+            <div class="flex flex-col lg:flex-row justify-between items-center mb-6 md:mb-8 gap-4 bg-sand-50 p-3.5 md:p-4 rounded-2xl border border-sand-200/70">
                 <div class="w-full lg:w-1/3">
-                    <label class="block text-sm font-medium text-slate-700 mb-2">בחר עובד להזנת אילוצים:</label>
-                    <select id="empSelect" onchange="renderConstraints()" class="w-full bg-white border border-slate-300 text-slate-900 text-sm rounded-xl focus:ring-primary-500 focus:border-primary-500 block p-3 shadow-sm transition">
-                        <option value="" disabled selected>-- בחר עובד --</option>
+                    <label class="block text-xs font-medium text-ink-500 mb-1.5 px-1">מי מזינ/ה אילוצים?</label>
+                    <select id="empSelect" onchange="renderConstraints()" class="w-full bg-white border border-sand-200 text-ink-900 text-sm font-medium rounded-xl focus:ring-2 focus:ring-clay-100 focus:border-clay-400 outline-none block p-3 shadow-sm transition cursor-pointer">
+                        <option value="" disabled selected>-- בחר/י שם מהרשימה --</option>
                     </select>
                 </div>
-                <div class="flex items-center gap-3 md:gap-4 bg-white p-2 rounded-xl shadow-sm border border-slate-200 w-full lg:w-auto justify-between">
-                    <button onclick="changeConstraintsWeek(-1)" class="p-2 hover:bg-slate-100 rounded-lg transition text-slate-600">
+                <div class="flex items-center gap-3 md:gap-4 bg-white p-1.5 rounded-2xl shadow-sm border border-sand-200 w-full lg:w-auto justify-between">
+                    <button onclick="changeConstraintsWeek(-1)" class="p-2 hover:bg-sand-100 rounded-xl transition text-ink-700">
                         <i data-lucide="chevron-right" class="w-5 h-5"></i>
                     </button>
-                    <div class="text-center min-w-[150px] md:min-w-[200px]">
-                        <span class="block text-xs text-slate-500">שבוע נבחר</span>
-                        <span id="constraintsWeekLabel" class="font-bold text-sm md:text-base text-slate-800"></span>
+                    <div class="text-center min-w-[150px] md:min-w-[190px]">
+                        <span class="block text-[11px] text-ink-500">שבוע נבחר</span>
+                        <span id="constraintsWeekLabel" class="font-display font-semibold text-sm md:text-base text-ink-900"></span>
                     </div>
-                    <button onclick="changeConstraintsWeek(1)" class="p-2 hover:bg-slate-100 rounded-lg transition text-slate-600">
+                    <button onclick="changeConstraintsWeek(1)" class="p-2 hover:bg-sand-100 rounded-xl transition text-ink-700">
                         <i data-lucide="chevron-left" class="w-5 h-5"></i>
                     </button>
                 </div>
             </div>
 
-            <div id="noEmpSelected" class="text-center py-12 md:py-16 text-slate-400">
-                <i data-lucide="user-search" class="w-14 h-14 md:w-16 md:h-16 mx-auto mb-4 opacity-50"></i>
-                <p class="text-base md:text-lg">אנא בחר איש צוות כדי לצפות ולהזין אילוצים.</p>
+            <div id="noEmpSelected" class="text-center py-14 md:py-20">
+                <div class="w-16 h-16 bg-clay-50 border border-clay-100 rounded-2xl flex items-center justify-center mx-auto mb-4 text-clay-400">
+                    <i data-lucide="sparkles" class="w-8 h-8"></i>
+                </div>
+                <p class="text-base md:text-lg font-medium text-ink-700">בחר/י שם מהרשימה למעלה</p>
+                <p class="text-sm text-ink-500 mt-1">ונוכל לסמן בקלות מתי לא נוח לך לעבוד</p>
             </div>
 
             <div id="constraintsArea" class="hidden">
-                <div id="constraintsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-7 gap-3 md:gap-4"></div>
+                <div id="constraintsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-7 gap-3 md:gap-3.5"></div>
             </div>
         </div>
     </section>
 
-    <!-- טאב לוח שנה חודשי (ללא שיבוץ אוטומטי, מותאם מלא לנייד) -->
+    <!-- טאב לוח שנה חודשי (מותאם מלא לנייד) -->
     <section id="view-calendar" class="hidden">
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-2 sm:p-4 md:p-8">
-            <div class="flex justify-between items-center mb-4 md:mb-6 bg-slate-50 p-2 md:p-3 rounded-xl border border-slate-200">
-                <button onclick="changeCalendarMonth(-1)" class="flex items-center gap-1 md:gap-2 px-2.5 md:px-4 py-1.5 md:py-2 hover:bg-white rounded-lg shadow-sm transition text-slate-700 text-xs md:text-sm border border-transparent hover:border-slate-200">
+        <div class="bg-white/95 rounded-3xl shadow-soft border border-sand-200/80 p-2.5 sm:p-5 md:p-8">
+            <div class="flex justify-between items-center mb-4 md:mb-6 bg-sand-50 p-2 md:p-3 rounded-2xl border border-sand-200/70">
+                <button onclick="changeCalendarMonth(-1)" class="flex items-center gap-1 md:gap-2 px-3 md:px-4 py-1.5 md:py-2 hover:bg-white rounded-xl shadow-sm transition text-ink-700 text-xs md:text-sm font-medium">
                     <i data-lucide="chevron-right" class="w-4 h-4"></i> <span class="hidden sm:inline">חודש</span> קודם
                 </button>
-                <h2 class="text-base md:text-xl font-bold text-slate-800" id="calendarMonthLabel"></h2>
-                <button onclick="changeCalendarMonth(1)" class="flex items-center gap-1 md:gap-2 px-2.5 md:px-4 py-1.5 md:py-2 hover:bg-white rounded-lg shadow-sm transition text-slate-700 text-xs md:text-sm border border-transparent hover:border-slate-200">
+                <h2 class="font-display text-base md:text-xl font-bold text-ink-900" id="calendarMonthLabel"></h2>
+                <button onclick="changeCalendarMonth(1)" class="flex items-center gap-1 md:gap-2 px-3 md:px-4 py-1.5 md:py-2 hover:bg-white rounded-xl shadow-sm transition text-ink-700 text-xs md:text-sm font-medium">
                     <span class="hidden sm:inline">חודש</span> הבא <i data-lucide="chevron-left" class="w-4 h-4"></i>
                 </button>
             </div>
 
+            <!-- מקרא צבעים נקי ועדין -->
+            <div class="flex flex-wrap items-center justify-center gap-3 md:gap-5 mb-3 md:mb-5 text-[11px] md:text-xs text-ink-700 font-medium">
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-linen-600/80"></span> בוקר</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-plum-600/80"></span> ערב</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sage-600/80"></span> סופ״ש</span>
+            </div>
+
             <!-- רשת מלאה ללא גלילה אופקית -->
             <div class="w-full">
-                <div class="grid grid-cols-7 gap-px bg-slate-200 border border-slate-200 rounded-xl overflow-hidden shadow-sm" id="calendarGrid"></div>
+                <div class="grid grid-cols-7 gap-px bg-sand-200/80 border border-sand-200 rounded-2xl overflow-hidden" id="calendarGrid"></div>
             </div>
         </div>
     </section>
@@ -152,12 +188,12 @@
     <!-- טאב ניהול (שיבוץ שבועי + סטטיסטיקה + שיבוץ אוטומטי) -->
     <section id="view-admin" class="hidden">
         <!-- תת-תפריט בתוך ניהול -->
-        <div class="flex flex-wrap gap-2 md:gap-3 mb-4 md:mb-6 bg-white p-2 rounded-2xl shadow-sm border border-slate-200 w-fit">
-            <button onclick="switchAdminSubTab('schedule')" id="subtab-schedule" class="px-4 md:px-5 py-2 md:py-2.5 rounded-xl font-medium text-xs md:text-sm flex items-center gap-2 transition bg-indigo-600 text-white shadow-sm">
+        <div class="flex flex-wrap gap-2 mb-4 md:mb-6 bg-white/90 p-1.5 rounded-2xl shadow-card border border-sand-200/80 w-fit">
+            <button onclick="switchAdminSubTab('schedule')" id="subtab-schedule" class="px-4 md:px-5 py-2 md:py-2.5 rounded-xl font-medium text-xs md:text-sm flex items-center gap-2 transition bg-ink-900 text-white shadow-sm">
                 <i data-lucide="table-2" class="w-4 h-4"></i>
                 שיבוץ שבועי
             </button>
-            <button onclick="switchAdminSubTab('stats')" id="subtab-stats" class="px-4 md:px-5 py-2 md:py-2.5 rounded-xl font-medium text-xs md:text-sm flex items-center gap-2 transition text-slate-600 hover:bg-slate-100">
+            <button onclick="switchAdminSubTab('stats')" id="subtab-stats" class="px-4 md:px-5 py-2 md:py-2.5 rounded-xl font-medium text-xs md:text-sm flex items-center gap-2 transition text-ink-500 hover:bg-sand-100">
                 <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
                 סטטיסטיקה
             </button>
@@ -165,40 +201,40 @@
 
         <!-- תת-טאב שיבוץ שבועי -->
         <div id="view-schedule" class="block">
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 md:p-8">
+            <div class="bg-white/95 rounded-3xl shadow-soft border border-sand-200/80 p-4 md:p-8">
                 <div class="flex flex-col md:flex-row justify-between items-center mb-6 md:mb-8 gap-4">
-                    <div class="flex items-center gap-3 md:gap-4 bg-slate-50 p-2 rounded-xl border border-slate-200">
-                        <button onclick="changeScheduleWeek(-1)" class="p-2 hover:bg-white rounded-lg shadow-sm transition text-slate-600 border border-transparent hover:border-slate-200">
+                    <div class="flex items-center gap-3 md:gap-4 bg-sand-50 p-1.5 rounded-2xl border border-sand-200">
+                        <button onclick="changeScheduleWeek(-1)" class="p-2 hover:bg-white rounded-xl shadow-sm transition text-ink-700">
                             <i data-lucide="chevron-right" class="w-5 h-5"></i>
                         </button>
-                        <div class="text-center min-w-[180px] md:min-w-[220px]">
-                            <h2 class="font-bold text-base md:text-lg text-slate-800" id="scheduleWeekLabel"></h2>
+                        <div class="text-center min-w-[170px] md:min-w-[210px]">
+                            <h2 class="font-display font-bold text-base md:text-lg text-ink-900" id="scheduleWeekLabel"></h2>
                         </div>
-                        <button onclick="changeScheduleWeek(1)" class="p-2 hover:bg-white rounded-lg shadow-sm transition text-slate-600 border border-transparent hover:border-slate-200">
+                        <button onclick="changeScheduleWeek(1)" class="p-2 hover:bg-white rounded-xl shadow-sm transition text-ink-700">
                             <i data-lucide="chevron-left" class="w-5 h-5"></i>
                         </button>
                     </div>
 
-                    <div class="flex flex-wrap gap-2 md:gap-3 justify-center">
-                        <button onclick="clearWeek()" class="flex items-center gap-1.5 md:gap-2 px-3 md:px-4 py-2 md:py-2.5 bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 rounded-xl text-xs md:text-sm font-medium transition">
+                    <div class="flex flex-wrap gap-2 md:gap-2.5 justify-center">
+                        <button onclick="clearWeek()" class="flex items-center gap-1.5 px-3.5 md:px-4 py-2 md:py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl text-xs md:text-sm font-medium transition">
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                             נקה שבוע
                         </button>
-                        <button onclick="autoAssignWeek()" class="flex items-center gap-1.5 md:gap-2 px-3 md:px-4 py-2 md:py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-xl text-xs md:text-sm font-medium transition shadow-sm">
+                        <button onclick="autoAssignWeek()" class="flex items-center gap-1.5 px-3.5 md:px-4 py-2 md:py-2.5 bg-clay-500 hover:bg-clay-600 text-white rounded-xl text-xs md:text-sm font-medium transition shadow-sm">
                             <i data-lucide="wand-2" class="w-4 h-4"></i>
                             שיבוץ אוטומטי לשבוע
                         </button>
-                        <button onclick="autoAssignMonth()" class="flex items-center gap-1.5 md:gap-2 px-3 md:px-4 py-2 md:py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs md:text-sm font-medium transition shadow-sm">
+                        <button onclick="autoAssignMonth()" class="flex items-center gap-1.5 px-3.5 md:px-4 py-2 md:py-2.5 bg-plum-600 hover:bg-plum-700 text-white rounded-xl text-xs md:text-sm font-medium transition shadow-sm">
                             <i data-lucide="sparkles" class="w-4 h-4"></i>
-                            שיבוץ אוטומטי לכל החודש
+                            שיבוץ אוטומטי לחודש
                         </button>
                     </div>
                 </div>
 
-                <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+                <div class="overflow-x-auto rounded-2xl border border-sand-200">
                     <table class="w-full text-right text-sm">
-                        <thead class="bg-slate-50 text-slate-700 border-b border-slate-200" id="scheduleThead"></thead>
-                        <tbody id="scheduleTbody" class="divide-y divide-slate-100"></tbody>
+                        <thead class="bg-sand-50 text-ink-700 border-b border-sand-200" id="scheduleThead"></thead>
+                        <tbody id="scheduleTbody" class="divide-y divide-sand-100"></tbody>
                     </table>
                 </div>
             </div>
@@ -206,28 +242,28 @@
 
         <!-- תת-טאב סטטיסטיקה -->
         <div id="view-stats" class="hidden">
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 md:p-8">
-                <div class="flex justify-between items-center mb-6 md:mb-8 bg-slate-50 p-2 md:p-3 rounded-xl border border-slate-200">
-                    <button onclick="changeStatsMonth(-1)" class="flex items-center gap-2 px-3 md:px-4 py-1.5 md:py-2 hover:bg-white rounded-lg shadow-sm transition text-slate-700 text-xs md:text-sm border border-transparent hover:border-slate-200">
+            <div class="bg-white/95 rounded-3xl shadow-soft border border-sand-200/80 p-4 md:p-8">
+                <div class="flex justify-between items-center mb-6 md:mb-8 bg-sand-50 p-2 md:p-3 rounded-2xl border border-sand-200/70">
+                    <button onclick="changeStatsMonth(-1)" class="flex items-center gap-2 px-3 md:px-4 py-1.5 md:py-2 hover:bg-white rounded-xl shadow-sm transition text-ink-700 text-xs md:text-sm font-medium">
                         <i data-lucide="chevron-right" class="w-4 h-4"></i> חודש קודם
                     </button>
-                    <h2 class="text-base md:text-xl font-bold text-slate-800" id="statsMonthLabel"></h2>
-                    <button onclick="changeStatsMonth(1)" class="flex items-center gap-2 px-3 md:px-4 py-1.5 md:py-2 hover:bg-white rounded-lg shadow-sm transition text-slate-700 text-xs md:text-sm border border-transparent hover:border-slate-200">
+                    <h2 class="font-display text-base md:text-xl font-bold text-ink-900" id="statsMonthLabel"></h2>
+                    <button onclick="changeStatsMonth(1)" class="flex items-center gap-2 px-3 md:px-4 py-1.5 md:py-2 hover:bg-white rounded-xl shadow-sm transition text-ink-700 text-xs md:text-sm font-medium">
                         חודש הבא <i data-lucide="chevron-left" class="w-4 h-4"></i>
                     </button>
                 </div>
 
-                <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+                <div class="overflow-x-auto rounded-2xl border border-sand-200">
                     <table class="w-full text-right text-sm">
-                        <thead class="bg-slate-50 text-slate-700 border-b border-slate-200">
+                        <thead class="bg-sand-50 text-ink-700 border-b border-sand-200">
                             <tr>
-                                <th class="px-3 md:px-4 py-3 md:py-4 font-bold border-l border-slate-200 w-1/4">איש צוות</th>
-                                <th class="px-3 md:px-4 py-3 md:py-4 font-bold border-l border-slate-200 text-center w-1/4">סה"כ משמרות בחודש</th>
-                                <th class="px-3 md:px-4 py-3 md:py-4 font-bold border-l border-slate-200 text-center w-1/4">משמרות ערב</th>
-                                <th class="px-3 md:px-4 py-3 md:py-4 font-bold text-center w-1/4">סופ"ש (שישי-שבת)</th>
+                                <th class="px-3 md:px-5 py-3.5 font-semibold border-l border-sand-200 w-1/4">איש/אשת צוות</th>
+                                <th class="px-3 md:px-5 py-3.5 font-semibold border-l border-sand-200 text-center w-1/4">סה״כ משמרות</th>
+                                <th class="px-3 md:px-5 py-3.5 font-semibold border-l border-sand-200 text-center w-1/4">ערב</th>
+                                <th class="px-3 md:px-5 py-3.5 font-semibold text-center w-1/4">סופ״ש</th>
                             </tr>
                         </thead>
-                        <tbody id="statsTbody" class="divide-y divide-slate-100"></tbody>
+                        <tbody id="statsTbody" class="divide-y divide-sand-100"></tbody>
                     </table>
                 </div>
             </div>
@@ -236,25 +272,26 @@
 
 </div>
 
-<!-- מודאל התחברות מנהלת -->
-<div id="managerLoginModal" class="fixed inset-0 bg-slate-900/50 hidden flex items-center justify-center z-50 transition-opacity opacity-0">
-    <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8 max-w-md w-full mx-4 transform scale-95 transition-transform duration-300" id="managerLoginModalContent">
-        <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4">
-            <i data-lucide="lock" class="w-6 h-6"></i>
+<!-- מודאל התחברות לניהול -->
+<div id="managerLoginModal" class="fixed inset-0 bg-ink-900/40 backdrop-blur-sm hidden flex items-center justify-center z-50 transition-opacity opacity-0">
+    <div class="bg-white rounded-3xl shadow-2xl border border-sand-200 p-6 md:p-8 max-w-sm w-full mx-4 transform scale-95 transition-transform duration-300" id="managerLoginModalContent">
+        <div class="w-12 h-12 bg-clay-50 border border-clay-100 text-clay-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="lock" class="w-5 h-5"></i>
         </div>
-        <h3 class="text-xl font-bold text-center text-slate-900 mb-2">אזור ניהול (ספיר)</h3>
-        <p class="text-slate-500 text-center text-sm mb-6">אנא הזיני שם משתמש וסיסמה כדי לגשת לשיבוץ השבועי ולסטטיסטיקות הצוות.</p>
-        <input type="text" id="managerUsername" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl focus:ring-indigo-500 focus:border-indigo-500 block p-3 mb-4 text-center text-lg" placeholder="שם משתמש">
-        <input type="password" id="managerPassword" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl focus:ring-indigo-500 focus:border-indigo-500 block p-3 mb-6 text-center text-lg tracking-widest" placeholder="סיסמה">
-        <div class="flex gap-4">
-            <button onclick="hideManagerModal()" class="flex-1 px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-medium transition">ביטול</button>
-            <button onclick="verifyManager()" class="flex-1 px-4 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-medium transition shadow-sm">כניסה למערכת</button>
+        <h3 class="font-display text-xl font-bold text-center text-ink-900 mb-1.5">אזור ניהול</h3>
+        <p class="text-ink-500 text-center text-sm mb-6">הזינו שם משתמש וסיסמה לגישה לשיבוץ ולסטטיסטיקות.</p>
+        <input type="text" id="managerUsername" class="w-full bg-sand-50 border border-sand-200 text-ink-900 rounded-xl focus:ring-2 focus:ring-clay-100 focus:border-clay-400 outline-none block p-3 mb-3 text-center text-base" placeholder="שם משתמש">
+        <input type="password" id="managerPassword" class="w-full bg-sand-50 border border-sand-200 text-ink-900 rounded-xl focus:ring-2 focus:ring-clay-100 focus:border-clay-400 outline-none block p-3 mb-5 text-center text-base tracking-widest" placeholder="סיסמה">
+        <div class="flex gap-3">
+            <button onclick="hideManagerModal()" class="flex-1 px-4 py-2.5 bg-sand-100 hover:bg-sand-200 text-ink-700 rounded-xl font-medium transition">ביטול</button>
+            <button onclick="verifyManager()" class="flex-1 px-4 py-2.5 bg-clay-500 hover:bg-clay-600 text-white rounded-xl font-medium transition shadow-sm">כניסה</button>
         </div>
     </div>
 </div>
 
-<div id="toast" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:bottom-6 sm:right-6 bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 z-50 hidden transition-all duration-300 transform translate-y-full opacity-0">
-    <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+<!-- Toast Notification -->
+<div id="toast" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:bottom-6 sm:right-6 bg-ink-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 z-50 hidden transition-all duration-300 transform translate-y-full opacity-0">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-sage-100 shrink-0"></i>
     <span id="toastMsg" class="font-medium text-sm"></span>
 </div>
 
@@ -263,16 +300,16 @@
     const employees = ['מוריה', 'יונתן', 'אורית', 'ליהיא', 'נויה', 'שקד', 'יסמין', 'הילה'];
 
     const weekdayConstraintShifts = [
-        { id: 'morning', name: 'בוקר', icon: 'sunrise' },
+        { id: 'morning', name: 'בוקר', icon: 'sun' },
         { id: 'evening', name: 'ערב', icon: 'moon' }
     ];
-    const weekendConstraintShift = { id: 'weekend', name: 'סופ"ש (שישי-שבת)', icon: 'calendar-heart' };
+    const weekendConstraintShift = { id: 'weekend', name: 'סופ״ש', icon: 'coffee' };
 
     const scheduleRows = [
-        { id: 'morning1', name: 'בוקר 1', icon: 'sunrise', constraintId: 'morning', onlyWeekday: true },
+        { id: 'morning1', name: 'בוקר 1', icon: 'sun', constraintId: 'morning', onlyWeekday: true },
         { id: 'morning2', name: 'בוקר 2', icon: 'sunrise', constraintId: 'morning', onlyWeekday: true },
         { id: 'evening', name: 'ערב', icon: 'moon', constraintId: 'evening', onlyWeekday: true },
-        { id: 'weekend', name: 'סופ"ש (שישי-שבת)', icon: 'calendar-heart', constraintId: 'weekend', onlyWeekend: true }
+        { id: 'weekend', name: 'סופ״ש', icon: 'coffee', constraintId: 'weekend', onlyWeekend: true }
     ];
 
     const dayNames = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
@@ -284,7 +321,6 @@
     const now = new Date();
     const firstOfNextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
 
-    // כל התצוגות נפתחות כברירת מחדל על החודש הבא
     let currentConstraintsDate = getStartOfWeek(firstOfNextMonth);
     let currentScheduleDate = getStartOfWeek(firstOfNextMonth);
     let currentCalendarDate = new Date(now.getFullYear(), now.getMonth() + 1, 1);
@@ -392,10 +428,10 @@
         if (user === 'shavit' && pwd === '2323') {
             isManagerUnlocked = true;
             hideManagerModal();
-            showToast('התחברת בהצלחה, ספיר');
+            showToast('התחברת בהצלחה לניהול');
             switchTab('admin', true);
         } else {
-            showToast('שם משתמש או סיסמה שגויים!');
+            showToast('שם משתמש או סיסמה שגויים');
             document.getElementById('managerPassword').value = '';
         }
     }
@@ -408,10 +444,10 @@
         }
 
         ['constraints', 'calendar', 'admin'].forEach(t => {
-            document.getElementById(`tab-${t}`).className = 'tab-btn tab-inactive pb-3 md:pb-4 px-1 md:px-2 text-sm md:text-lg flex items-center gap-1.5 md:gap-2 whitespace-nowrap';
+            document.getElementById(`tab-${t}`).className = 'tab-btn tab-inactive flex-1 sm:flex-initial py-2.5 px-4 md:px-6 rounded-xl text-sm md:text-base font-medium flex items-center justify-center gap-2 whitespace-nowrap';
             document.getElementById(`view-${t}`).classList.add('hidden');
         });
-        document.getElementById(`tab-${tabId}`).className = 'tab-btn tab-active pb-3 md:pb-4 px-1 md:px-2 text-sm md:text-lg flex items-center gap-1.5 md:gap-2 whitespace-nowrap';
+        document.getElementById(`tab-${tabId}`).className = 'tab-btn tab-active flex-1 sm:flex-initial py-2.5 px-4 md:px-6 rounded-xl text-sm md:text-base font-medium flex items-center justify-center gap-2 whitespace-nowrap';
         document.getElementById(`view-${tabId}`).classList.remove('hidden');
 
         if (tabId === 'admin') {
@@ -427,13 +463,13 @@
         const statsBtn = document.getElementById('subtab-stats');
 
         if (subTabId === 'schedule') {
-            scheduleBtn.className = 'px-4 md:px-5 py-2 md:py-2.5 rounded-xl font-medium text-xs md:text-sm flex items-center gap-2 transition bg-indigo-600 text-white shadow-sm';
-            statsBtn.className = 'px-4 md:px-5 py-2 md:py-2.5 rounded-xl font-medium text-xs md:text-sm flex items-center gap-2 transition text-slate-600 hover:bg-slate-100';
+            scheduleBtn.className = 'px-4 md:px-5 py-2 md:py-2.5 rounded-xl font-medium text-xs md:text-sm flex items-center gap-2 transition bg-ink-900 text-white shadow-sm';
+            statsBtn.className = 'px-4 md:px-5 py-2 md:py-2.5 rounded-xl font-medium text-xs md:text-sm flex items-center gap-2 transition text-ink-500 hover:bg-sand-100';
             document.getElementById('view-schedule').classList.remove('hidden');
             document.getElementById('view-stats').classList.add('hidden');
         } else {
-            statsBtn.className = 'px-4 md:px-5 py-2 md:py-2.5 rounded-xl font-medium text-xs md:text-sm flex items-center gap-2 transition bg-indigo-600 text-white shadow-sm';
-            scheduleBtn.className = 'px-4 md:px-5 py-2 md:py-2.5 rounded-xl font-medium text-xs md:text-sm flex items-center gap-2 transition text-slate-600 hover:bg-slate-100';
+            statsBtn.className = 'px-4 md:px-5 py-2 md:py-2.5 rounded-xl font-medium text-xs md:text-sm flex items-center gap-2 transition bg-ink-900 text-white shadow-sm';
+            scheduleBtn.className = 'px-4 md:px-5 py-2 md:py-2.5 rounded-xl font-medium text-xs md:text-sm flex items-center gap-2 transition text-ink-500 hover:bg-sand-100';
             document.getElementById('view-stats').classList.remove('hidden');
             document.getElementById('view-schedule').classList.add('hidden');
         }
@@ -450,7 +486,7 @@
         lucide.createIcons();
     }
 
-    // --- Constraints Logic (נפתח על החודש הבא, ומאפשר לדפדף גם אחורה) ---
+    // --- Constraints Logic ---
     function populateEmployees() {
         const select = document.getElementById('empSelect');
         employees.forEach(emp => {
@@ -497,15 +533,19 @@
             const isWeekend = (i === 5 || i === 6);
 
             const dayCard = document.createElement('div');
-            dayCard.className = 'bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col';
+            dayCard.className = 'bg-white rounded-2xl border border-sand-200/90 shadow-card overflow-hidden flex flex-col';
 
             const isToday = dateKey === formatDateKey(new Date());
-            const headerClass = isToday ? 'bg-primary-50 border-b border-primary-100' : isWeekend ? 'bg-emerald-50 border-b border-emerald-100' : 'bg-slate-50 border-b border-slate-200';
+            const headerClass = isToday
+                ? 'bg-clay-50 border-b border-clay-100 text-clay-700'
+                : isWeekend
+                    ? 'bg-sage-50 border-b border-sage-100 text-sage-700'
+                    : 'bg-sand-50 border-b border-sand-200/70 text-ink-900';
 
             dayCard.innerHTML = `
                 <div class="${headerClass} p-3 text-center">
-                    <div class="font-bold text-slate-800">${dayNames[i]}</div>
-                    <div class="text-xs text-slate-500">${formatDateDisplay(currentDate)}</div>
+                    <div class="font-display font-semibold text-sm">${dayNames[i]}</div>
+                    <div class="text-[11px] opacity-70 mt-0.5">${formatDateDisplay(currentDate)}</div>
                 </div>
                 <div class="p-3 flex-1 flex flex-col gap-2"></div>
             `;
@@ -518,14 +558,18 @@
                 const isChecked = empConstraints.includes(shiftFullKey);
 
                 const lbl = document.createElement('label');
-                lbl.className = `flex items-center p-2 rounded-lg cursor-pointer transition border ${isChecked ? 'bg-red-50 border-red-200' : 'bg-white border-slate-100 hover:bg-slate-50'}`;
+                lbl.className = `flex items-center p-2.5 rounded-xl cursor-pointer transition border ${
+                    isChecked
+                        ? 'bg-clay-50 border-clay-400/50 text-clay-700'
+                        : 'bg-sand-50/50 border-sand-200/60 hover:bg-sand-100/70 text-ink-700'
+                }`;
                 lbl.innerHTML = `
-                    <input type="checkbox" class="w-4 h-4 text-red-500 rounded border-slate-300 focus:ring-red-500 ml-3"
+                    <input type="checkbox" class="w-4 h-4 accent-clay-500 rounded ml-2.5"
                         ${isChecked ? 'checked' : ''}
                         onchange="toggleConstraint('${emp}', '${shiftFullKey}', this.checked)">
                     <div class="flex-1">
-                        <div class="text-sm font-semibold ${isChecked ? 'text-red-700' : 'text-slate-700'} flex items-center gap-1">
-                            <i data-lucide="${shift.icon}" class="w-3 h-3"></i> ${shift.name}
+                        <div class="text-sm font-medium flex items-center gap-1.5">
+                            <i data-lucide="${shift.icon}" class="w-3.5 h-3.5 opacity-80"></i> ${shift.name}
                         </div>
                     </div>
                 `;
@@ -566,7 +610,7 @@
 
         thead.innerHTML = '';
         const trHead = document.createElement('tr');
-        trHead.innerHTML = `<th class="px-4 py-4 font-bold border-l border-slate-200 w-36 sticky right-0 bg-slate-50 shadow-[1px_0_0_0_#e2e8f0] z-10">משמרת</th>`;
+        trHead.innerHTML = `<th class="px-4 py-4 font-semibold border-l border-sand-200 w-32 sticky right-0 bg-sand-50 shadow-[1px_0_0_0_#E8DFD5] z-10">משמרת</th>`;
 
         for (let i = 0; i < 7; i++) {
             const currentDate = new Date(currentScheduleDate);
@@ -574,9 +618,9 @@
             const isToday = formatDateKey(currentDate) === formatDateKey(new Date());
 
             trHead.innerHTML += `
-                <th class="px-2 py-4 border-l border-slate-200 text-center min-w-[140px] ${isToday ? 'bg-primary-50 text-primary-700' : ''}">
-                    <div class="font-bold text-base">${dayNames[i]}</div>
-                    <div class="text-xs font-normal opacity-70 mt-1">${formatDateDisplay(currentDate)}</div>
+                <th class="px-2 py-3.5 border-l border-sand-200 text-center min-w-[135px] ${isToday ? 'bg-clay-50 text-clay-700' : ''}">
+                    <div class="font-display font-semibold text-sm">${dayNames[i]}</div>
+                    <div class="text-[11px] font-normal opacity-70 mt-0.5">${formatDateDisplay(currentDate)}</div>
                 </th>
             `;
         }
@@ -585,13 +629,13 @@
         tbody.innerHTML = '';
         scheduleRows.forEach(row => {
             const tr = document.createElement('tr');
-            tr.className = 'hover:bg-slate-50/50 transition-colors';
+            tr.className = 'hover:bg-sand-50/50 transition-colors';
 
             tr.innerHTML = `
-                <td class="px-4 py-5 font-bold border-l border-slate-100 sticky right-0 bg-white shadow-[1px_0_0_0_#f1f5f9] z-10">
-                    <div class="flex items-center gap-2 text-slate-800">
-                        <div class="p-1.5 bg-slate-100 rounded-lg text-slate-600"><i data-lucide="${row.icon}" class="w-4 h-4"></i></div>
-                        ${row.name}
+                <td class="px-3.5 py-4 font-semibold border-l border-sand-100 sticky right-0 bg-white shadow-[1px_0_0_0_#F4EFE9] z-10">
+                    <div class="flex items-center gap-2 text-ink-900">
+                        <div class="p-1.5 bg-sand-100 rounded-lg text-ink-700"><i data-lucide="${row.icon}" class="w-3.5 h-3.5"></i></div>
+                        <span class="text-xs md:text-sm">${row.name}</span>
                     </div>
                 </td>
             `;
@@ -601,7 +645,7 @@
                 const td = document.createElement('td');
 
                 if ((row.onlyWeekday && isWeekendDay) || (row.onlyWeekend && !isWeekendDay)) {
-                    td.className = 'p-3 border-l border-slate-100 bg-slate-50/60 text-center text-slate-300 text-xs';
+                    td.className = 'p-3 border-l border-sand-100 bg-sand-50/50 text-center text-sand-300 text-xs';
                     td.textContent = '—';
                     tr.appendChild(td);
                     continue;
@@ -629,13 +673,13 @@
                     }
                 }
 
-                td.className = `p-3 border-l border-slate-100 align-top transition-colors ${hasConflict ? 'bg-red-50/50' : currentAssigned ? 'bg-emerald-50/30' : ''}`;
+                td.className = `p-2.5 border-l border-sand-100 align-top transition-colors ${hasConflict ? 'bg-rose-50/60' : currentAssigned ? 'bg-sage-50/40' : ''}`;
 
                 const select = document.createElement('select');
-                select.className = `w-full p-2.5 text-sm rounded-xl border outline-none transition-all shadow-sm cursor-pointer
-                    ${hasConflict ? 'border-red-300 text-red-700 bg-red-50 focus:ring-2 focus:ring-red-200' :
-                      currentAssigned ? 'border-emerald-200 text-emerald-800 bg-emerald-50 focus:ring-2 focus:ring-emerald-200' :
-                      'border-slate-200 text-slate-700 bg-white focus:border-primary-400 focus:ring-2 focus:ring-primary-100 hover:border-slate-300'}`;
+                select.className = `w-full p-2 text-sm rounded-xl border outline-none transition-all cursor-pointer font-medium
+                    ${hasConflict ? 'border-rose-300 text-rose-700 bg-rose-50 focus:ring-2 focus:ring-rose-200' :
+                      currentAssigned ? 'border-sage-100 text-sage-700 bg-sage-50 focus:ring-2 focus:ring-sage-100' :
+                      'border-sand-200 text-ink-700 bg-white focus:border-clay-400 focus:ring-2 focus:ring-clay-100 hover:border-sand-300'}`;
 
                 select.onchange = (e) => updateSchedule(dateKey, row.id, e.target.value);
 
@@ -649,7 +693,7 @@
                         }
                     }
                     const selected = currentAssigned === emp ? 'selected' : '';
-                    const constraintMark = empHasConstraint ? ' ❌ (אילוץ)' : '';
+                    const constraintMark = empHasConstraint ? ' (אילוץ)' : '';
                     optionsHtml += `<option value="${emp}" ${selected}>${emp}${constraintMark}</option>`;
                 });
                 select.innerHTML = optionsHtml;
@@ -657,7 +701,7 @@
 
                 if (hasConflict) {
                     const warning = document.createElement('div');
-                    warning.className = 'text-xs text-red-600 mt-2 font-medium flex items-center gap-1 justify-center bg-red-100/50 py-1 rounded-md';
+                    warning.className = 'text-[11px] text-rose-600 mt-1.5 font-medium flex items-center gap-1 justify-center bg-rose-100/60 py-0.5 rounded-lg';
                     warning.innerHTML = `<i data-lucide="alert-circle" class="w-3 h-3"></i> אילוץ מוזן`;
                     td.appendChild(warning);
                 }
@@ -869,7 +913,7 @@
         updateAllViews();
 
         if (unassignedCount > 0) {
-            showToast(`שובצו ${assignedCount} משמרות (${unassignedCount} נשארו פנויות עקב אילוצים/מגבלת 3 משמרות)`);
+            showToast(`שובצו ${assignedCount} משמרות (${unassignedCount} נשארו פנויות עקב אילוצים/מגבלה)`);
         } else if (assignedCount > 0) {
             showToast(`השיבוץ הושלם! שובצו ${assignedCount} משמרות בהצלחה`);
         } else {
@@ -915,7 +959,7 @@
         label.textContent = `${monthNames[month]} ${year}`;
 
         grid.innerHTML = dayNames.map((d, idx) => `
-            <div class="bg-slate-50 py-1.5 md:py-3 text-center font-semibold text-slate-700 text-[11px] sm:text-xs md:text-sm">
+            <div class="bg-sand-50 py-2 md:py-3 text-center font-semibold text-ink-700 text-[11px] sm:text-xs md:text-sm">
                 <span class="hidden sm:inline">${d}</span>
                 <span class="sm:hidden">${dayNamesShort[idx]}</span>
             </div>
@@ -926,7 +970,7 @@
 
         for (let i = 0; i < firstDayOfMonth; i++) {
             const emptyCell = document.createElement('div');
-            emptyCell.className = 'bg-slate-50 min-h-[75px] md:min-h-[120px] p-1 md:p-2';
+            emptyCell.className = 'bg-sand-50/70 min-h-[75px] md:min-h-[115px] p-1 md:p-2';
             grid.appendChild(emptyCell);
         }
 
@@ -938,10 +982,10 @@
             const isWeekend = (dayOfWeek === 5 || dayOfWeek === 6);
 
             const cell = document.createElement('div');
-            cell.className = `min-h-[75px] md:min-h-[120px] p-0.5 sm:p-1 md:p-2 bg-white flex flex-col gap-0.5 md:gap-1 hover:bg-slate-50 transition cursor-default overflow-hidden ${isToday ? 'ring-1 md:ring-2 ring-inset ring-primary-500' : ''}`;
+            cell.className = `min-h-[75px] md:min-h-[115px] p-0.5 sm:p-1 md:p-2 bg-white flex flex-col gap-0.5 md:gap-1 hover:bg-sand-50/60 transition cursor-default overflow-hidden ${isToday ? 'ring-1 md:ring-2 ring-inset ring-clay-400' : ''}`;
 
             const dayHeader = document.createElement('div');
-            dayHeader.className = `text-[10px] md:text-sm font-semibold mb-0.5 ${isToday ? 'text-primary-600 bg-primary-50 w-5 h-5 md:w-7 md:h-7 rounded-full flex items-center justify-center' : 'text-slate-500 px-0.5'}`;
+            dayHeader.className = `text-[10px] md:text-xs font-semibold mb-0.5 ${isToday ? 'text-white bg-clay-500 w-5 h-5 md:w-6 md:h-6 rounded-full flex items-center justify-center' : 'text-ink-500 px-0.5'}`;
             dayHeader.textContent = day;
             cell.appendChild(dayHeader);
 
@@ -951,15 +995,19 @@
                     const assigned = db.schedule[shiftFullKey];
                     const hasConflict = db.constraints && db.constraints[assigned] && db.constraints[assigned].includes(shiftFullKey);
                     const shiftDiv = document.createElement('div');
-                    shiftDiv.className = `text-[9px] md:text-xs px-0.5 py-0.5 md:p-1.5 rounded flex items-center justify-between leading-tight ${hasConflict ? 'bg-red-100 text-red-800 border border-red-200 font-bold' : 'bg-emerald-50 text-emerald-700 border border-emerald-100'}`;
+                    shiftDiv.className = `text-[9px] md:text-xs px-1 py-0.5 md:px-1.5 md:py-1 rounded-md flex items-center justify-between leading-tight font-medium ${
+                        hasConflict
+                            ? 'bg-rose-100 text-rose-800 border border-rose-200 font-bold'
+                            : 'bg-sage-50 text-sage-700 border border-sage-100'
+                    }`;
                     shiftDiv.innerHTML = `<span class="truncate">${assigned}</span>`;
                     cell.appendChild(shiftDiv);
                 }
             } else {
                 const weekdayItems = [
-                    { id: 'morning1', label: 'ב1', constraintId: 'morning', cls: 'bg-amber-50 text-amber-700 border border-amber-100' },
-                    { id: 'morning2', label: 'ב2', constraintId: 'morning', cls: 'bg-amber-50 text-amber-700 border border-amber-100' },
-                    { id: 'evening', label: 'ע', constraintId: 'evening', cls: 'bg-indigo-50 text-indigo-700 border border-indigo-100' }
+                    { id: 'morning1', constraintId: 'morning', cls: 'bg-linen-50 text-linen-700 border border-linen-100' },
+                    { id: 'morning2', constraintId: 'morning', cls: 'bg-linen-50 text-linen-700 border border-linen-100' },
+                    { id: 'evening', constraintId: 'evening', cls: 'bg-plum-50 text-plum-700 border border-plum-100' }
                 ];
                 weekdayItems.forEach(item => {
                     const shiftFullKey = `${dateKey}_${item.id}`;
@@ -967,7 +1015,11 @@
                         const assigned = db.schedule[shiftFullKey];
                         const hasConflict = db.constraints && db.constraints[assigned] && db.constraints[assigned].includes(`${dateKey}_${item.constraintId}`);
                         const shiftDiv = document.createElement('div');
-                        shiftDiv.className = `text-[8.5px] sm:text-[10px] md:text-xs px-0.5 py-0.5 md:p-1 rounded flex items-center justify-between leading-tight ${hasConflict ? 'bg-red-100 text-red-800 border border-red-200 font-bold' : item.cls}`;
+                        shiftDiv.className = `text-[8.5px] sm:text-[10px] md:text-xs px-1 py-0.5 md:px-1.5 md:py-1 rounded-md flex items-center justify-between leading-tight font-medium ${
+                            hasConflict
+                                ? 'bg-rose-100 text-rose-800 border border-rose-200 font-bold'
+                                : item.cls
+                        }`;
                         shiftDiv.innerHTML = `<span class="truncate">${assigned}</span>`;
                         cell.appendChild(shiftDiv);
                     }
@@ -981,7 +1033,7 @@
         const remainingCells = (7 - (totalCells % 7)) % 7;
         for (let i = 0; i < remainingCells; i++) {
             const emptyCell = document.createElement('div');
-            emptyCell.className = 'bg-slate-50 min-h-[75px] md:min-h-[120px] p-1 md:p-2';
+            emptyCell.className = 'bg-sand-50/70 min-h-[75px] md:min-h-[115px] p-1 md:p-2';
             grid.appendChild(emptyCell);
         }
     }
@@ -1033,17 +1085,17 @@
         employees.forEach(emp => {
             const s = stats[emp];
             const tr = document.createElement('tr');
-            tr.className = 'hover:bg-slate-50 transition-colors';
+            tr.className = 'hover:bg-sand-50/70 transition-colors';
 
-            const totalClass = s.total > 0 ? 'font-bold text-primary-700 bg-primary-50/50' : 'text-slate-400';
-            const eveningClass = s.evenings > 0 ? 'font-semibold text-indigo-700 bg-indigo-50/50' : 'text-slate-400';
-            const weekendsClass = s.weekends > 0 ? 'font-semibold text-emerald-700 bg-emerald-50/50' : 'text-slate-400';
+            const totalClass = s.total > 0 ? 'font-bold text-clay-700 bg-clay-50/60' : 'text-sand-300';
+            const eveningClass = s.evenings > 0 ? 'font-semibold text-plum-700 bg-plum-50/60' : 'text-sand-300';
+            const weekendsClass = s.weekends > 0 ? 'font-semibold text-sage-700 bg-sage-50/60' : 'text-sand-300';
 
             tr.innerHTML = `
-                <td class="px-3 md:px-4 py-3 md:py-4 font-semibold text-slate-800 border-l border-slate-100">${emp}</td>
-                <td class="px-3 md:px-4 py-3 md:py-4 text-center border-l border-slate-100 ${totalClass}">${s.total}</td>
-                <td class="px-3 md:px-4 py-3 md:py-4 text-center border-l border-slate-100 ${eveningClass}">${s.evenings}</td>
-                <td class="px-3 md:px-4 py-3 md:py-4 text-center ${weekendsClass}">${s.weekends}</td>
+                <td class="px-3 md:px-5 py-3.5 font-semibold text-ink-900 border-l border-sand-100">${emp}</td>
+                <td class="px-3 md:px-5 py-3.5 text-center border-l border-sand-100 ${totalClass}">${s.total}</td>
+                <td class="px-3 md:px-5 py-3.5 text-center border-l border-sand-100 ${eveningClass}">${s.evenings}</td>
+                <td class="px-3 md:px-5 py-3.5 text-center ${weekendsClass}">${s.weekends}</td>
             `;
             tbody.appendChild(tr);
         });
